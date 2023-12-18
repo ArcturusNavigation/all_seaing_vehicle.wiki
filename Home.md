@@ -1,8 +1,8 @@
 # Welcome to the all_seaing_vehicle Wiki!
 
-## [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)
+## [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
 
-Installation instructions for ROS2, all_seaing_vehicle, and its required packages.
+Tutorials including installation instructions, introduction to ROS2 and MOOS, and the ArduPilot vehicle controller.
 
 ## [Documentation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Documentation)
 
