@@ -2,7 +2,7 @@
 
 ## [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
 
-Tutorials including installation instructions, introduction to ROS2 and MOOS, and the ArduPilot vehicle controller.
+Tutorials including installation instructions and an introduction to ROS2, MOOS-IvP, and the ArduPilot vehicle controller.
 
 ## [Documentation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Documentation)
 
