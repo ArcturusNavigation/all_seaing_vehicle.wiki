@@ -9,3 +9,4 @@ For now I'll just list the required packages here:
 
 - https://github.com/ArcturusNavigation/vrx/tree/master
   - (in a separate workspace)
+  - use the ssh key when cloning because you will push stuff
