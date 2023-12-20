@@ -4,3 +4,5 @@ For now I'll just list the required packages here:
   - Also need to do the protoc thingy don't forget to add
 - https://github.com/mikedef/protobuf_client_interfaces
 - https://github.com/stereolabs/zed-ros2-wrapper (for jetson)
+- https://github.com/ros-drivers/velodyne/tree/ros2
+- https://github.com/cra-ros-pkg/robot_localization
