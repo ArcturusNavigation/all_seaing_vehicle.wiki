@@ -1,4 +1,4 @@
-The tutorials are intended to get you familiar with ROS, MOOS-IvP, and using the all_seaing_vehicle package!
+These tutorials are intended to get you familiar with ROS, MOOS-IvP, and using the all_seaing_vehicle package!
 
 ## [ROS2 Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/ROS2-Installation)
 
