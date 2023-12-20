@@ -6,3 +6,6 @@ For now I'll just list the required packages here:
 - https://github.com/stereolabs/zed-ros2-wrapper (for jetson)
 - https://github.com/ros-drivers/velodyne/tree/ros2
 - https://github.com/cra-ros-pkg/robot_localization
+
+- https://github.com/ArcturusNavigation/vrx/tree/master
+  - (in a separate workspace)
