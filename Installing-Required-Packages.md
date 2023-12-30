@@ -7,6 +7,6 @@ For now I'll just list the required packages here:
 - https://github.com/ros-drivers/velodyne/tree/ros2
 - https://github.com/cra-ros-pkg/robot_localization
 
-- https://github.com/ArcturusNavigation/vrx/tree/master
+- https://github.com/osrf/vrx
   - (in a separate workspace)
   - use the ssh key when cloning because you will push stuff
