@@ -9,4 +9,3 @@ For now I'll just list the required packages here:
 
 - https://github.com/osrf/vrx
   - (in a separate workspace)
-  - use the ssh key when cloning because you will push stuff
