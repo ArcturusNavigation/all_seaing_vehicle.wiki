@@ -4,7 +4,7 @@ These tutorials are intended to get you familiar with Git, ROS, MOOS-IvP, and us
 
 ## [ROS2 Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/ROS2-Installation)
 
-## [Installing Required Packages](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-Required-Packages)
+## [Installing all_seaing_vehicle](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle)
 
 ## [MOOS-IvP Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS%E2%80%90IvP-Installation)
 
