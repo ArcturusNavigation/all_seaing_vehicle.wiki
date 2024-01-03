@@ -30,7 +30,7 @@ mkdir -p ~/arcturus/dev_ws/src ~/arcturus/vrx_ws/src
 
 ## 2. Cloning required packages for development workspace
 
-Next, we clone the required packages for code development in `~/arcturus/dev_ws/src`:
+Next, clone the required packages for code development in `~/arcturus/dev_ws/src`:
 
 ```
 cd ~/arcturus/dev_ws/src
@@ -40,7 +40,7 @@ git clone https://github.com/mikedef/protobuf_client_interfaces
 git clone https://github.com/cra-ros-pkg/robot_localization
 ```
 
-Note that you need to have your ssh key added to GitHub to clone `all_seaing_vehicle`.
+Note that you need to have your SSH key added to GitHub to clone `all_seaing_vehicle`.
 
 Clone the following if using external sensors (ZED camera, LiDAR):
 
