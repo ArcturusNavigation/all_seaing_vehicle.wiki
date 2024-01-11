@@ -22,10 +22,16 @@
 
 ## 1. Creating the file structure
 
-Create the above file structure by running the following command:
+Create the `dev_ws` file structure by running the following command:
 
 ```
-mkdir -p ~/arcturus/dev_ws/src ~/arcturus/vrx_ws/src
+mkdir -p ~/arcturus/dev_ws/src
+```
+
+Create the `vrx_ws` file structure by running the following command (**NOTE:** the VRX simulation environment currently does not work on the ARM architecture, i.e. M1/M2 MacBooks). If you are not using the simulation environment, this step is not needed:
+
+```
+mkdir -p ~/arcturus/vrx_ws/src
 ```
 
 ## 2. Cloning required packages for development workspace
@@ -78,6 +84,7 @@ Remaining dependencies can be installed by running the following commands:
 ```
 source /opt/ros/humble/setup.bash
 cd ~/arcturus/dev_ws
+rosdep update
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
