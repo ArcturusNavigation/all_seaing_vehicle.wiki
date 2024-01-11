@@ -22,13 +22,13 @@
 
 ## 1. Creating the file structure
 
-Create the `dev_ws` file structure by running the following command:
+Create the `dev_ws` workspace by running the following command:
 
 ```
 mkdir -p ~/arcturus/dev_ws/src
 ```
 
-Create the `vrx_ws` file structure by running the following command (**NOTE:** the VRX simulation environment currently does not work on the ARM architecture, i.e. M1/M2 MacBooks). If you are not using the simulation environment, this step is not needed:
+Create the `vrx_ws` workspace by running the following command (**NOTE:** the VRX simulation environment currently does not work on the ARM architecture, i.e. M1/M2 MacBooks). If you are not using the simulation environment, this step is not needed:
 
 ```
 mkdir -p ~/arcturus/vrx_ws/src
