@@ -42,7 +42,7 @@ git clone https://github.com/cra-ros-pkg/robot_localization
 
 Note that you need to have your SSH key added to GitHub to clone `all_seaing_vehicle`.
 
-[Optional] Clone the following if using external sensors (ZED camera, LiDAR):
+**[Optional]** Clone the following if using external sensors (ZED camera, LiDAR):
 
 ```
 git clone https://github.com/stereolabs/zed-ros2-wrapper
