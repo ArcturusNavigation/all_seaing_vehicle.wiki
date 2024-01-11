@@ -42,11 +42,11 @@ git clone https://github.com/cra-ros-pkg/robot_localization
 
 Note that you need to have your SSH key added to GitHub to clone `all_seaing_vehicle`.
 
-Clone the following if using external sensors (ZED camera, LiDAR):
+[Optional] Clone the following if using external sensors (ZED camera, LiDAR):
 
 ```
 git clone https://github.com/stereolabs/zed-ros2-wrapper
-git clone https://github.com/ros-drivers/velodyne/tree/ros2
+git clone -b ros2 https://github.com/ros-drivers/velodyne.git
 ```
 
 **NOTE:** Currently, there is a known bug in `protobuf_client_ros2` which prevents the package from building. To fix this error, edit `~/arcturus/dev_ws/src/protobuf_client_ros2/CMakeLists.txt` with your favorite text editor (`nano`, `vim`, `emacs`, etc.) and add the line `rclcpp_components` after `ament_target_dependencies(protobuf_client_node`.
