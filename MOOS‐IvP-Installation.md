@@ -1,5 +1,3 @@
-> **Note:** This page is still in progress!
-
 ## 0. Prerequisites
 * you should have linux on your machine
 * you should also have a text editor
@@ -87,7 +85,7 @@ cd arcturus
 git clone git@github.com:ArcturusNavigation/moos-ivp-arcturus.git
 ```
 
-## 7. More Environment Variables !!!
+## 7. More Environment Variables
 Open your `.bashrc` file with your text editor and add the following lines. Note that this assumes you are using the recommended file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
 ```
 PATH=$PATH:~/arcturus/moos-ivp-arcturus/bin
@@ -97,4 +95,4 @@ export PATH
 
 Run `source .bashrc` so that your changes are reflected. 
 
-This page is heavily based on [Lab 1](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Lab.ClassSetup) of 2.680 at MIT. 
+> This page is heavily based on [Lab 1](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Lab.ClassSetup) of 2.680 at MIT. 
