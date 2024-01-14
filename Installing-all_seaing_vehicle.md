@@ -83,6 +83,7 @@ Remaining dependencies can be installed by running the following commands:
 
 ```
 source /opt/ros/humble/setup.bash
+rosdep init
 cd ~/arcturus/dev_ws
 rosdep update
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
