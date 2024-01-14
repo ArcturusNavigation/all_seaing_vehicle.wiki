@@ -70,7 +70,7 @@ source ~/.bashrc
 ```
 so that changes to your `.bashrc` are reflected. 
 
-Finally, to check that everything works, type `which cmake`. The result should be `/opt/local/bin`.
+Finally, to check that everything works, type `which MOOSDB` and `which pHelmIvP`. The result should be `/Users/you/moos-ivp/bin/MOOSDB` and `/Users/you/moos-ivp/bin/pHelmIvP`.
 
 ## 5. Run an Example Mission
 Launch the "alpha" mission. 
