@@ -70,7 +70,7 @@ source ~/.bashrc
 ```
 so that changes to your `.bashrc` are reflected. 
 
-Finally, to check that everything works, type `which MOOSDB` and `which pHelmIvP`. The result should be `/Users/you/moos-ivp/bin/MOOSDB` and `/Users/you/moos-ivp/bin/pHelmIvP`.
+Finally, to check that everything works, type `which MOOSDB` and `which pHelmIvP`. The result should be `/home/<username>/moos-ivp/bin/MOOSDB` and `/home/<username>/moos-ivp/bin/pHelmIvP`.
 
 ## 5. Run an Example Mission
 Launch the "alpha" mission. 
@@ -95,6 +95,6 @@ export PATH
 export IVP_IMAGE_DIRS=~/arcturus/moos-ivp-arcturus/images/
 ```
 
-Run `source .bashrc` so that your changes are reflected. 
+Run `source ~/.bashrc` so that your changes are reflected. 
 
 > This page is heavily based on [Lab 1](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Lab.ClassSetup) of 2.680 at MIT. 
