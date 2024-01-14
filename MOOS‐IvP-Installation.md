@@ -57,9 +57,10 @@ ls -a
 
 If you don't already have a `.bashrc` file, then you can copy the one [here](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Help.CMDEnv)
 
-Otherwise, you want to add the MOOS executables to your shell path. To do this, open your `.bashrc` file using your text editor, and add these lines to the end of your file. 
+Otherwise, you want to add the MOOS executables to your shell path. To do this, open your `.bashrc` file using your text editor, and add these lines to the end of your file using your path to `moos-ivp/bin` and `moos-ivp/scripts`. 
 ```
-PATH=$PATH:/moos-ivp/bin
+PATH=$PATH:~/path/to/moos-ivp/bin
+PATH=$PATH:~/path/to/moos-ivp/scripts
 export PATH
 ```
 
