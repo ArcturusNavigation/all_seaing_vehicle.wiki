@@ -1,13 +1,13 @@
 ## 0. Prerequisites
-* you should have linux on your machine
-* you should also have a text editor
-* this assumes that you've been following the file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
+* You should have linux on your machine
+* You should also have a text editor
+* This assumes that you've been following the file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
 
 ## 1. Downloading MOOS
 Download MOOS into your home directory. 
 ```
 cd 
-svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/ moos-ivp
+svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/moos-ivp
 ```
 If you don't have subversion on your machine (i.e. if the `svn` command doesnt work), you can download it with the following. 
 ```
@@ -16,7 +16,7 @@ sudo apt-get install libapache2-svn
 ```
 You can update your software at any point using the following. 
 ```
-cd moos-ivp
+cd ~/moos-ivp
 svn update
 ```
 
@@ -32,14 +32,14 @@ sudo apt-get install  libxft-dev  libxinerama-dev   libtiff5-dev
 
 Once the packages are installed, you will be able to build the software, which you can test using the following.
 ```
-cd moos-ivp
+cd ~/moos-ivp
 ./build-moos.sh
 ./build-ivp.sh
 ```
 
 After running this, you should see about 100 new executables in the `~/moos-ivp/bin/` directory. The following commands should show this list. 
 ```
-cd moos-ivp/bin/
+cd ~/moos-ivp/bin/
 ls
 ```
 
@@ -49,8 +49,9 @@ Now that you've downloaded a bunch of stuff, you need a way to run it! Your shel
 
 First, make sure that you have a text editor and that you know how to launch it. 
 
-Then, you want to find your `.bashrc` file. To do this, go into your home directory then type
+Then, you want to find your `.bashrc` file. To do this, list all files and directories in your home directory:
 ```
+cd
 ls -a
 ```
 
@@ -65,7 +66,7 @@ export PATH
 
 Then, open a new terminal and run 
 ```
-source .bashrc
+source ~/.bashrc
 ```
 so that changes to your `.bashrc` are reflected. 
 
@@ -74,14 +75,14 @@ Finally, to check that everything works, type `which cmake`. The result should b
 ## 5. Run an Example Mission
 Launch the "alpha" mission. 
 ```
-cd moos-ivp/ivp/missions/s1_alpha
+cd ~/moos-ivp/ivp/missions/s1_alpha
 pAntler --MOOSTimeWarp=10 alpha.moos
 ```
 
 ## 6. Clone into `moos-ivp-arcturus`
 Run the following.
 ```
-cd arcturus
+cd ~/arcturus
 git clone git@github.com:ArcturusNavigation/moos-ivp-arcturus.git
 ```
 
@@ -91,6 +92,7 @@ Open your `.bashrc` file with your text editor and add the following lines. Note
 PATH=$PATH:~/arcturus/moos-ivp-arcturus/bin
 PATH=$PATH:~/arcturus/moos-ivp-arcturus/scripts
 export PATH
+export IVP_IMAGE_DIRS=~/arcturus/moos-ivp-arcturus/images/
 ```
 
 Run `source .bashrc` so that your changes are reflected. 
