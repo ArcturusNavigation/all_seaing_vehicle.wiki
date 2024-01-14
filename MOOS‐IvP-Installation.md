@@ -46,7 +46,30 @@ ls
 
 ## 4. Updating Your Shell Path
 
-TODO
+Now that you've downloaded a bunch of stuff, you need a way to run it! Your shell path is a list of locations that your shell will look at for things to run. 
+
+First, make sure that you have a text editor and that you know how to launch it. 
+
+Then, you want to find your `.bashrc` file. To do this, go into your home directory then type
+```
+ls -a
+```
+
+If you don't already have a `.bashrc` file, then you can copy the one [here](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Help.CMDEnv)
+
+Otherwise, you want to add the MOOS executables to your shell path. To do this, open your `.bashrc` file using your text editor, and add these lines to the end of your file. 
+```
+PATH=$PATH:/moos-ivp/bin
+export PATH
+```
+
+Then, open a new terminal and run 
+```
+source .bashrc
+```
+so that changes to your `.bashrc` are reflected. 
+
+Finally, to check that everything works, type `which cmake`. The result should be `/opt/local/bin`.
 
 ## 5. Run an Example Mission
 Launch the "alpha" mission. 
