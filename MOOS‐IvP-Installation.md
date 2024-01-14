@@ -1,8 +1,9 @@
 > **Note:** This page is still in progress!
 
-## 0. Machine Setup
+## 0. Prerequisites
 * you should have linux on your machine
 * you should also have a text editor
+* this assumes that you've been following the file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
 
 ## 1. Downloading MOOS
 Download MOOS into your home directory. 
@@ -55,12 +56,12 @@ Then, you want to find your `.bashrc` file. To do this, go into your home direct
 ls -a
 ```
 
-If you don't already have a `.bashrc` file, then you can copy the one [here](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Help.CMDEnv)
+If you don't already have a `.bashrc` file, then you can copy the one [here](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Help.CMDEnv).
 
 Otherwise, you want to add the MOOS executables to your shell path. To do this, open your `.bashrc` file using your text editor, and add these lines to the end of your file using your path to `moos-ivp/bin` and `moos-ivp/scripts`. 
 ```
-PATH=$PATH:~/path/to/moos-ivp/bin
-PATH=$PATH:~/path/to/moos-ivp/scripts
+PATH=$PATH:~/moos-ivp/bin
+PATH=$PATH:~/moos-ivp/scripts
 export PATH
 ```
 
@@ -78,5 +79,22 @@ Launch the "alpha" mission.
 cd moos-ivp/ivp/missions/s1_alpha
 pAntler --MOOSTimeWarp=10 alpha.moos
 ```
+
+## 6. Clone into `moos-ivp-arcturus`
+Run the following.
+```
+cd arcturus
+git clone git@github.com:ArcturusNavigation/moos-ivp-arcturus.git
+```
+
+## 7. More Environment Variables !!!
+Open your `.bashrc` file with your text editor and add the following lines. Note that this assumes you are using the recommended file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
+```
+PATH=$PATH:~/arcturus/moos-ivp-arcturus/bin
+PATH=$PATH:~/arcturus/moos-ivp-arcturus/scripts
+export PATH
+```
+
+Run `source .bashrc` so that your changes are reflected. 
 
 This page is heavily based on [Lab 1](https://oceanai.mit.edu/ivpman/pmwiki/pmwiki.php?n=Lab.ClassSetup) of 2.680 at MIT. 
