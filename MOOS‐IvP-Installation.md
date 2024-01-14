@@ -7,7 +7,7 @@
 Download MOOS into your home directory. 
 ```
 cd 
-svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/moos-ivp
+svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/ moos-ivp
 ```
 If you don't have subversion on your machine (i.e. if the `svn` command doesnt work), you can download it with the following. 
 ```
