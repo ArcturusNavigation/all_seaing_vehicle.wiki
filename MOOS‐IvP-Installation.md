@@ -12,7 +12,6 @@ svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/moos-ivp
 If you don't have subversion on your machine (i.e. if the `svn` command doesnt work), you can download it with the following. 
 ```
 sudo apt-get install subversion
-sudo apt-get install libapache2-svn
 ```
 You can update your software at any point using the following. 
 ```
