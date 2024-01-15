@@ -1,4 +1,4 @@
-## all_seaing_vehicle node organization
+## Nodes
 - [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
 - [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
 - [localization](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/localization)
