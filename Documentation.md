@@ -1,4 +1,4 @@
-## all_seaing_vehicle node organization
+## Nodes
 - [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
 - [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
 - [localization](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/localization)
@@ -8,5 +8,5 @@
 - [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
 
 ## Launch files
-### pointcloud_image_overlay_test.py
-Launches the VRX simulation environment with the MOOS-ROS bridge to control the WAMV. Also launches the pointcloud-image overlay node to publish the LiDAR pointcloud data projected onto a camera image.
+- [General](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
+- [vrx_2023](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/vrx_2023-launch-files)
