@@ -1,5 +1,3 @@
-> **Note:** This page is in progress!!
-
 We use SSH to connect to GitHub.
 
 ## 1. Checking for existing SSH keys
