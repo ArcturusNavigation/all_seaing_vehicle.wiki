@@ -5,7 +5,7 @@ We use SSH to connect to GitHub.
 ## 1. Checking for existing SSH keys
 Before generating a new SSH key, first check if you have one already. 
 
-Type the following into your terminal to see all the files in your `.ssh` directory. 
+Type the following into your terminal to see all the files in your `~/.ssh` directory. 
 ```
 ls -a ~/.ssh
 ```
