@@ -84,6 +84,7 @@ sudo apt install -y gz-garden python3-sdformat13 ros-humble-ros-gzgarden ros-hum
 Remaining dependencies can be installed by running the following commands:
 
 ```
+sudo apt install python3-rosdep2
 source /opt/ros/humble/setup.bash
 rosdep init
 cd ~/arcturus/dev_ws
