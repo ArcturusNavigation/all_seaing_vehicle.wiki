@@ -92,7 +92,7 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
-sudo apt install -y protobuf-compiler libb64-dev ros-humble-diagnostic-updater lsb-release wget gnupg
+sudo apt install -y protobuf-compiler libb64-dev ros-humble-diagnostic-updater
 ```
 
 ## 5. Updating Protocol Buffers Gateway files
