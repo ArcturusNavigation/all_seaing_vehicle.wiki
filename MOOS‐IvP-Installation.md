@@ -36,7 +36,7 @@ cd ~/moos-ivp
 
 After running this, you should see about 100 new executables in the `~/moos-ivp/bin/` directory. The following commands should show this list. 
 ```
-cd ~/moos-ivp/bin/
+cd ~/moos-ivp/bin
 ls
 ```
 
@@ -56,8 +56,8 @@ If you don't already have a `.bashrc` file, then you can copy the one [here](htt
 
 Otherwise, you want to add the MOOS executables to your shell path. To do this, open your `.bashrc` file using your text editor, and add these lines to the end of your file using your path to `moos-ivp/bin` and `moos-ivp/scripts`. 
 ```
-PATH=$PATH:~/moos-ivp/bin/
-PATH=$PATH:~/moos-ivp/scripts/
+PATH=$PATH:~/moos-ivp/bin
+PATH=$PATH:~/moos-ivp/scripts
 export PATH
 ```
 
@@ -86,10 +86,10 @@ git clone git@github.com:ArcturusNavigation/moos-ivp-arcturus.git
 ## 7. More Environment Variables
 Open your `.bashrc` file with your text editor and add the following lines. Note that this assumes you are using the recommended file structure [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle).
 ```
-PATH=$PATH:~/arcturus/moos-ivp-arcturus/bin/
-PATH=$PATH:~/arcturus/moos-ivp-arcturus/scripts/
+PATH=$PATH:~/arcturus/moos-ivp-arcturus/bin
+PATH=$PATH:~/arcturus/moos-ivp-arcturus/scripts
 export PATH
-export IVP_IMAGE_DIRS=~/arcturus/moos-ivp-arcturus/images/
+export IVP_IMAGE_DIRS=~/arcturus/moos-ivp-arcturus/images
 ```
 
 Run `source ~/.bashrc` so that your changes are reflected. 
