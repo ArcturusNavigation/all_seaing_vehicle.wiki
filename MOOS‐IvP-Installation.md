@@ -34,7 +34,7 @@ cd ~/moos-ivp
 ./build-ivp.sh
 ```
 
-After running this, you should see about 100 new executables in the `~/moos-ivp/bin/` directory. The following commands should show this list. 
+After running this, you should see about 100 new executables in the `~/moos-ivp/bin` directory. The following commands should show this list. 
 ```
 cd ~/moos-ivp/bin
 ls
