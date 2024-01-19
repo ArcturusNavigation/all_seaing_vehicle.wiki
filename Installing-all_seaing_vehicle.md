@@ -108,6 +108,12 @@ protoc --cpp_out=. gateway.proto
 
 Now you are ready to build your packages!
 
+Install colcon using:
+
+```
+sudo apt install python3-colcon-common-extensions
+```
+
 Build `dev_ws` by running:
 
 ```
