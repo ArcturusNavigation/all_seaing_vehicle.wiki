@@ -6,13 +6,11 @@
 ## 1. Downloading MOOS
 Download MOOS into your home directory. 
 ```
-cd 
+cd
+sudo apt-get install subversion 
 svn co https://oceanai.mit.edu/svn/moos-ivp-aro/trunk/ moos-ivp
 ```
-If you don't have subversion on your machine (i.e. if the `svn` command doesnt work), you can download it with the following. 
-```
-sudo apt-get install subversion
-```
+
 You can update your software at any point using the following. 
 ```
 cd ~/moos-ivp
@@ -22,9 +20,9 @@ svn update
 ## 2. Other Packages 
 Install these packages in order to build the software. 
 ```
-sudo apt-get install  g++  cmake  xterm 
-sudo apt-get install  libfltk1.3-dev  freeglut3-dev  libpng-dev  libjpeg-dev 
-sudo apt-get install  libxft-dev  libxinerama-dev   libtiff5-dev 
+sudo apt-get install g++ cmake xterm 
+sudo apt-get install libfltk1.3-dev freeglut3-dev libpng-dev libjpeg-dev 
+sudo apt-get install libxft-dev libxinerama-dev libtiff5-dev 
 ```
 
 ## 3. Testing
