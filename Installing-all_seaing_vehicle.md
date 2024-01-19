@@ -111,7 +111,7 @@ Now you are ready to build your packages!
 Install colcon using:
 
 ```
-sudo apt install python3-colcon-common-extensions
+sudo apt install -y python3-colcon-common-extensions
 ```
 
 Build `dev_ws` by running:
