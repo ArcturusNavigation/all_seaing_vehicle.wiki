@@ -8,4 +8,6 @@ These tutorials are intended to get you familiar with Git, ROS, MOOS-IvP, and us
 
 ## [MOOS-IvP Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS%E2%80%90IvP-Installation)
 
+## [Docker Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Docker-Installation)
+
 ## [Getting Started with all_seaing_vehicle](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Getting-Started-with-all_seaing_vehicle)
