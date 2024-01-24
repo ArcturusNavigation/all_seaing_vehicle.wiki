@@ -120,7 +120,6 @@ try {
   } catch (const GeographicLib::GeographicErr & e) {
       latitude = 0;
       longitude = 0;
-      //std::cout << "got a craaaazy reading" << std::endl;
   }
 ```
 
