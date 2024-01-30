@@ -1,1 +1,2 @@
-blahblah
+## Sourcing your environment
+It is important to first source your environment before launching or running nodes. Sourcing ROS2 setup files will set several environment variables necessary for operating ROS2. Additionally, each workspace needs to be sourced by running the `source install/setup.bash` command in your root directory.
