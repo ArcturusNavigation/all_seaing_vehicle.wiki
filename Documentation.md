@@ -10,3 +10,5 @@
 ## Launch files
 - [General](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
 - [vrx_2023](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/vrx_2023-launch-files)
+
+## [MOOS missions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS-missions)
