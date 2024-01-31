@@ -15,5 +15,5 @@ After sourcing the environment, run the following command to launch the VRX simu
 ros2 launch all_seaing_vehicle test_sim.launch.py
 ```
 
-This command launches all the necessary nodes to run the VRX simulation environment with MOOS and ROS. Next, we launch the MOOS mission for VRX 2023... `unfinished sad :(`
+This command launches all the necessary nodes to run the VRX simulation environment with MOOS and ROS. Next, we launch the MOOS mission for VRX 2023... `unfinished 
 
