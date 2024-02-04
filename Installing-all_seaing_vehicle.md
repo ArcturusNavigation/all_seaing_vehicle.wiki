@@ -104,26 +104,7 @@ cd ~/arcturus/dev_ws/src/protobuf_client_ros2/include/protobuf_client
 protoc --cpp_out=. gateway.proto
 ```
 
-## 6. Fix strange robot localization bug
-
-The robot_localization package has some strange bug when used in tandem with the simulator that causes it to throw an error since the very first GPS reading it gets is off the charts. We don't care about fixing the GPS value since it only happens at the very beginning, but we do have to make sure the error doesn't prevent the rest of the code from running. To fix this, find the `navsat_transform.cpp` file inside `robot_localization/src` and CTRL+F for the following: `GeographicLib::UTMUPS::Reverse`. Then replace that entire block of code with this:
-
-```
-try {
-    GeographicLib::UTMUPS::Reverse(
-      utm_zone_,
-      northp_,
-      odom_as_cartesian.getOrigin().getX(),
-      odom_as_cartesian.getOrigin().getY(),
-      latitude,
-      longitude);
-  } catch (const GeographicLib::GeographicErr & e) {
-      latitude = 0;
-      longitude = 0;
-  }
-```
-
-## 7. Building packages using colcon
+## 6. Building packages using colcon
 
 Now you are ready to build your packages!
 
