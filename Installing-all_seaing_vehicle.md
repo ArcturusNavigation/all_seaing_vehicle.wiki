@@ -51,7 +51,7 @@ Note that you need to have your SSH key added to GitHub to clone `all_seaing_veh
 **[Optional]** Clone the following if using external sensors (ZED camera, LiDAR). Only do this step if you're sure that you will use the sensors as the ZED requires an additional installation of the ZED SDK:
 
 ```
-git clone https://github.com/stereolabs/zed-ros2-wrapper
+git clone --recursive https://github.com/stereolabs/zed-ros2-wrapper
 git clone -b ros2 https://github.com/ros-drivers/velodyne.git
 ```
 
