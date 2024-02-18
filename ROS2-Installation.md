@@ -22,6 +22,15 @@ To sum it up:
 15. run this real quick to install colcon: `curl -s https://packagecloud.io/install/repositories/dirk-thomas/colcon/script.deb.sh | sudo bash`
 16. and this:  `sudo apt install python3-colcon-common-extensions`
 17. in order to avoid having to run `source install/setup.bash`  every time you use ROS, i recommend adding that command to .bashrc the same way you did it before with vim (`vim .bashrc` , `i` , add the line, `esc` , `:wq` , enter ). IMPORTANT NOTE: since .bashrc doesn't know what directory your workspace is in, make sure you add `source <full path to setup.bash>` instead of just `source install/setup.bash`  (you can check what directory you're in on Ubuntu just by looking on the left of the terminal).
+
+This should now probably look like this:
+
+`source /opt/ros/humble/setup.bash`
+
+`source /home/<your username>/arcturus/dev_ws/install/setup.bash`
+
+`source /home/<your username>/arcturus/vrx_ws/install/setup.bash`
+
 18. open a new terminal window for Ubuntu to reload your .bashrc
 19. now you should be able to navigate to your workspace directory and run colcon build to build your packages
 
