@@ -1,1 +1,5 @@
-hello
+The xdrive_controller.py node is what runs our controller. Generally speaking, it takes two forms of input: control and feedback. The control input comes from the control_input topic and provides x, y, and angular values while also specifying whether these represent position or velocity. The feedback input comes from the odometry (or the IMU, but I'll get to that later), and provides position and rotation values.
+
+The node itself only takes one parameter, in_sim, which defaults to false and should be set to true if you're running the controller for gazebo simulation. This will impact a lot of things in the code, so make sure you're aware of what it's set to (note: to run the controller node with the parameter set, use ```ros2 run all_seaing_vehicle xdrive_controller.py --ros-args -p in_sim:=True```).
+
+The other important parameter to set, which you have to directly edit the code for, is BLIND_LINEAR. This can't be accessed from outside the code because you shouldn't be messing around with it unless you're actually testing the boat. If true, the controller will assume that you are unable to get any GPS/odometry data, so it will rely only on the IMU. There will be no linear feedback whatsoever, so the controller will guess as to what outputs to give the motors based on a given input. 
