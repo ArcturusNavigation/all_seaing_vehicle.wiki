@@ -55,8 +55,6 @@ git clone --recursive https://github.com/stereolabs/zed-ros2-wrapper
 git clone -b ros2 https://github.com/ros-drivers/velodyne.git
 ```
 
-**NOTE:** Currently, there is a known bug in `protobuf_client_ros2` which prevents the package from building. To fix this error, edit `~/arcturus/dev_ws/src/protobuf_client_ros2/CMakeLists.txt` with your favorite text editor (`nano`, `vim`, `emacs`, etc.) and add the line `rclcpp_components` after `ament_target_dependencies(protobuf_client_node`.
-
 ## 3. [Optional] Installing required packages for simulation workspace
 
 This step is only required if running the Virtual RobotX simulation environment. Unfortunately, as of now (12/30/2023), the Gazebo Garden simulation environment does not support the ARM architecture, meaning it is unable to able to run on M1/M2 MacBooks even if using a virtual environment.
