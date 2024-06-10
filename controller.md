@@ -10,8 +10,8 @@ Published topics:
 Parameters:
 - `linear_scaling`: double parameter. The amount by which the desired thrust gets scaled.
 - `angular_scaling`: double parameter. The amount by which the desired rudder gets scaled.
-- `lower_thrust_limit`: double parameter. Thrust values below this value gets clipped.
-- `upper_thrust_limit`: double parameter. Thrust values above this value gets clipped.
+- `lower_thrust_limit`: double parameter. Thrust commands below this value gets clipped.
+- `upper_thrust_limit`: double parameter. Thrust commands above this value gets clipped.
 
 ## xdrive_controller.py
 PID controller for a boat in X-drive configuration. The node stops when it stops hearing the heartbeat message or the boat is e-stopped.
