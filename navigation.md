@@ -30,3 +30,14 @@ Published topics:
 - `/send_to_gateway`: a [protobuf_client_interfaces/Gateway](https://github.com/mikedef/protobuf_client_interfaces/blob/main/msg/Gateway.msg) message to send the boat's GPS and speed to MOOS.
 
 ## waypoint_sender.py
+Converts a PoseArray message to a Gateway message to send waypoints to MOOS.
+
+Subscribed topics:
+- `/waypoints`: a [geometry_msgs/PoseArray](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PoseArray.html) or [geometry_msgs/PoseStamped](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PoseStamped.html) message, depending on whether the `use_pose_array` parameter is true or false. The message contains the waypoints to send to MOOS.
+
+Published topics:
+- `/send_to_gateway`: a [protobuf_client_interfaces/Gateway](https://github.com/mikedef/protobuf_client_interfaces/blob/main/msg/Gateway.msg) message with waypoints to send to MOOS.
+
+Parameters:
+- `use_pose_array`: a boolean parameter. If true, sends an array of waypoints. If false, sends a single waypoint.
+- `use_gps`: a boolean parameter. If true, sends GPS positions to MOOS. If false, sends position relative to the odom frame to MOOS.
