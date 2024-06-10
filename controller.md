@@ -13,5 +13,5 @@ Published topics:
 - `/wamv/thrusters/front_left/thrust`, `/wamv/thrusters/front_right/thrust`, `/wamv/thrusters/back_left/thrust`, `/wamv/thrusters/back_right/thrust`: [Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) messages to send thruster values. Only used if `in_sim` is true.
 
 Parameters:
-- `in_sim`: set to true if in simulation, else set to false. This affects some internal settings.
-- `blind_linear`: currently set inside the code. If true, the controller assumes that the boat is unable to get GPS/odometry data, so it will only rely on the IMU. There will be no linear feedback.
+- `in_sim`: boolean parameter. Set to true if in simulation, else set to false. This affects some internal settings.
+- `blind_linear`: boolean parameter currently set inside the code. If true, the controller assumes that the boat is unable to get GPS/odometry data, so it will only rely on the IMU. There will be no linear feedback.
