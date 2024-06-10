@@ -1,3 +1,14 @@
+## obstacle_bbox_overlay
+Overlays obstacles in the obstacle map and bounding boxes from obstacle detection. The overlay allows labeling of the obstacles, and a new map is published with the labeled obstacles.
+
+Subscribed topics:
+- `/img_info_src`: a [sensor_msgs/CameraInfo](http://docs.ros.org/en/api/sensor_msgs/html/msg/CameraInfo.html) message containing camera information such as focal length and optical center to calculate the intrinsic matrix.
+- `/bounding_boxes`: an [all_seaing_interfaces/LabeledBoundingBox2DArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/LabeledBoundingBox2DArray.msg) message with the bounding boxes to overlay. Typically published by the Yolo detector or the color segmentation node.
+- `/unlabeled_map`: an [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing obstacles with specific IDs but no labels. The labels are assigned in this node.
+
+Published topics:
+- `/labeled_map`: the output [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing labeled obstacles.
+
 ## pointcloud_filter
 Filters and downsamples a point cloud based on range and intensity. Filtered and/or downsampled point cloud may be preferred when clustering.
 
