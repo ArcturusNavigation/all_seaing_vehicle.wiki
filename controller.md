@@ -1,6 +1,20 @@
-## xdrive_controller.py
+## simple_controller.py
+P controller for a boat in differential drive configuration.
 
-PID controller for the boat in X-drive configuration. The node stops when it stops hearing the heartbeat message or the boat is e-stopped.
+Subscribed topics: 
+- `/asv_state`: an [all_seaing_interfaces/ASVState](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ASVState.msg) message containing the desired thrust and rudder.
+
+Published topics:
+- `/left_thrust`, `/right_thrust`: a [Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) message to send thruster commands.
+
+Parameters:
+- `linear_scaling`: double parameter. The amount by which the desired thrust gets scaled.
+- `angular_scaling`: double parameter. The amount by which the desired rudder gets scaled.
+- `lower_thrust_limit`: double parameter. Thrust values below this value gets clipped.
+- `upper_thrust_limit`: double parameter. Thrust values above this value gets clipped.
+
+## xdrive_controller.py
+PID controller for a boat in X-drive configuration. The node stops when it stops hearing the heartbeat message or the boat is e-stopped.
 
 Subscribed topics:
 - `/control_input`: an [allseaing_interfaces/ControlMessage](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ControlMessage.msg) message specifying the goal `x`, `y`, and `angular`. These values can be positions or velocities based on the input of `linear_control_mode` and `angular_control_mode`.
