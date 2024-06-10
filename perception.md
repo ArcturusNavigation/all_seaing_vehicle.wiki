@@ -1,4 +1,4 @@
-### pointcloud_image_overlay
+## pointcloud_image_overlay
 Projects a pointcloud onto a camera image. Transforms pointcloud data from the LiDAR frame to the camera frame with the extrinsic matrix and projects the transformed pointcloud onto the camera image with the intrinsic matrix calculated from the given camera information.
 
 Subscribed topics:
