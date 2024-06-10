@@ -8,12 +8,3 @@ source ~/arcturus/vrx_ws/install/setup.bash
 ```
 
 Your `~/.bashrc` runs every time you open the terminal, so you will not have to worry about sourcing your environment anymore.
-
-## Launching the simulation environment
-After sourcing the environment, run the following command to launch the VRX simulation environment:
-```
-ros2 launch all_seaing_vehicle test_sim.launch.py
-```
-
-This command launches all the necessary nodes to run the VRX simulation environment with MOOS and ROS. Next, we launch the MOOS mission for VRX 2023... `unfinished 
-
