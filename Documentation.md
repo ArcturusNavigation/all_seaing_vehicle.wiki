@@ -9,6 +9,10 @@
 - [General](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
 - [vrx_2023](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/vrx_2023-launch-files)
 
+## Pixhawk/ArduPilot
+- More stuff will come!
+- Let's also put GPS stuff here
+
 ## [MOOS missions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS-missions)
 
 ## [Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-in-Simulation)
