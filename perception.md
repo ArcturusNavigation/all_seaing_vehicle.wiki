@@ -1,5 +1,22 @@
+## pointcloud_filter
+Filters and downsamples a point cloud based on range and intensity. Filtered and/or downsampled point cloud may be preferred when clustering.
+
+Subscribed topics:
+- `/in_cloud`: an input [sensor_msgs/PointCloud2](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html) message to filter and/or downsample.
+
+Published topics:
+- `/filtered_cloud`: the output [sensor_msgs/PointCloud2](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html) message that is filtered and/or downsampled.
+
+Parameters:
+- `range_min_threshold`: a double parameter, defaults to 0.0. All points with range less than this value gets filtered.
+- `range_max_threshold`: a double parameter, defaults to 100000.0. All points with range greater than this value gets filtered.
+- `intensity_low_threshold`: a double parameter, defaults to 0.0. All points with intensity less than this value gets filtered.
+- `intensity_high_threshold`: a double parameter, defaults to 100000.0. All points with intensity greater than this value gets filtered.
+- `leaf_size`: a double parameter, defaults to 0.0. The size (in meters) of the 3D voxel grids when downsampling. If set to 0 (default), this node doesn't downsample.
+- `hfov`: a double parameter, defaults to 0.0. The angle in degrees (0-180) in front of the boat which gets used. All points outside this angle gets filtered. If set to 0 (default), this node doesn't filter based on angle.
+
 ## pointcloud_image_overlay
-Projects a pointcloud onto a camera image. Transforms pointcloud data from the LiDAR frame to the camera frame with the extrinsic matrix and projects the transformed pointcloud onto the camera image with the intrinsic matrix calculated from the given camera information.
+Projects a point cloud onto a camera image. Transforms point cloud data from the LiDAR frame to the camera frame with the extrinsic matrix and projects the transformed point cloud onto the camera image with the intrinsic matrix calculated from the given camera information.
 
 Subscribed topics:
 - `/img_src`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image to fuse.
