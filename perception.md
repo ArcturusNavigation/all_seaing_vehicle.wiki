@@ -9,6 +9,16 @@ Subscribed topics:
 Published topics:
 - `/labeled_map`: the output [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing labeled obstacles.
 
+## obstacle_detector
+Clusters the input point cloud into obstacles using the euclidean clustering algorithm. The clusters are also tracked over time. Both raw and tracked clusters of obstacles (local/global position and convex hull) are published, along with the point cloud of the tracked clusters.
+
+Subscribed topics:
+- `/in_cloud`: an input [sensor_msgs/PointCloud2](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html) message to cluster. Typically published by the pointcloud_filter node, but can be directly used from the LiDAR.
+- `/odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot (x, y) position. These coordinates are used when tracking the clusters, since tracking using global position of the obstacles is much more accurate when tracking using local position.
+
+Published topics:
+- ``
+
 ## pointcloud_filter
 Filters and downsamples a point cloud based on range and intensity. Filtered and/or downsampled point cloud may be preferred when clustering.
 
