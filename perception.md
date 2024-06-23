@@ -60,3 +60,18 @@ Subscribed topics:
 
 Published topics:
 - `/pc_image_fusion`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the given camera image with the projected LiDAR points.
+
+## color_segmentation
+Works best in simulation for detecting buoys. The node subscribes to camera images and performs color segmentation to detect buoys. The detected buoys are then published as bounding boxes.
+
+Subscribed topics: 
+- `/wamv/sensors/cameras/front_left_camera_sensor/image_raw` (raw image from camera, can/will be remapped): a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image to perform color segmentation on.
+
+Published topics:
+- `/bounding_boxes`: an [all_seaing_interfaces/LabeledBoundingBox2DArray] message containing the bounding boxes of each of the masks detected. The colors that this node detects, as well as their respective integer labels are as follows:
+    - "orange": 0
+    - "red": 1
+    - "green": 2
+    - "black": 3
+    - "white": 4
+- `/segmented_image`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image with bounding boxes overlayed. This is useful for debugging.
