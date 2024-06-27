@@ -24,3 +24,4 @@
 - [MOOS-IvP Documentation](https://oceanai.mit.edu/moos-ivp/pmwiki/pmwiki.php?n=Main.HomePage)
 - [ArduPilot Documentation](https://ardupilot.org/ardupilot)
 - [MAVLINK Common Message Set](https://mavlink.io/en/messages/common.html)
+- [VRX Wiki](https://github.com/osrf/vrx/wiki)
