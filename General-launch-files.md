@@ -1,3 +1,6 @@
+## How to run launch files
+`ros2 launch all_seaing_vehicle <launch_file_name>`
+
 ## 32e_points.launch.py
 Launches the HDL-32E Velodyne LiDAR. The point cloud is attached to the `/velodyne` frame.
 
