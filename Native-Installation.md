@@ -8,8 +8,6 @@
 │   ├── log (auto-generated during build)
 │   └── src
 │       ├── all_seaing_vehicle
-│       ├── protobuf_client_interfaces
-│       └── protobuf_client_ros2
 │       └── <other_packages> (e.g. robot_localization)
 └── vrx_ws
     ├── build (auto-generated during build)
