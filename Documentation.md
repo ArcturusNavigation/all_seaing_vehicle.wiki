@@ -23,4 +23,7 @@ Launch files are used to launch a collection of ros2 nodes. They can be launched
 
 ## [MOOS missions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS-missions)
 
-##
+## Resources
+- [ROS 2 Humble Documentation](https://docs.ros.org/en/humble/index.html)
+- [MOOS-IvP Documentation](https://oceanai.mit.edu/moos-ivp/pmwiki/pmwiki.php?n=Main.HomePage)
+- [ArduPilot Documentation](https://ardupilot.org/ardupilot)
