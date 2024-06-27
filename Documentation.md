@@ -1,5 +1,3 @@
-# Welcome to the all_seaing_vehicle documentation!
-
 ## Workflow
 - [Testing in simulation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-in-Simulation)
 - [Testing onboard](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-Onboard)
