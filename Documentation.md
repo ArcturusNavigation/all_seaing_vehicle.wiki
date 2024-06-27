@@ -1,5 +1,9 @@
 # Welcome to the all_seaing_vehicle documentation!
 
+## Workflow
+- [Testing in simulation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-in-Simulation)
+- [Testing onboard](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-Onboard)
+
 ## Nodes
 - [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
 - [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
@@ -19,4 +23,4 @@ Launch files are used to launch a collection of ros2 nodes. They can be launched
 
 ## [MOOS missions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/MOOS-missions)
 
-## [Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-in-Simulation)
+##
