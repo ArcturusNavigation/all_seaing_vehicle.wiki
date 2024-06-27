@@ -1,7 +1,3 @@
-## Workflow
-- [Testing in simulation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-in-Simulation)
-- [Testing onboard](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Testing-Onboard)
-
 ## Nodes
 - [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
 - [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
