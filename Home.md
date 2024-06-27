@@ -1,5 +1,4 @@
 # Welcome to the all_seaing_vehicle Wiki!
-all_seaing_vehicle is the ROS 2 Autonomous Surface Vehicle (ASV) autonomy stack developed by the MIT Arcturus Autonomous Robotics Competition Team.
 
 ## [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
 
