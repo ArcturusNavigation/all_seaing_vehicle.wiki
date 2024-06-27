@@ -1,5 +1,3 @@
-These tutorials are intended to get you familiar with Git, ROS, and using the all_seaing_vehicle autonomy suite!
-
 ## [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)
 
 ## [ROS2 Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/ROS2-Installation) or [Docker Installation](https://github.com/ArcturusNavigation/arcturus_docker)
