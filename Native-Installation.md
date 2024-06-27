@@ -11,7 +11,6 @@
 │       ├── protobuf_client_interfaces
 │       └── protobuf_client_ros2
 │       └── <other_packages> (e.g. robot_localization)
-├── moos-ivp-arcturus (cloned in the next section)
 └── vrx_ws
     ├── build (auto-generated during build)
     ├── install (auto-generated during build)
