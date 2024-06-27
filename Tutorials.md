@@ -1,4 +1,4 @@
-These tutorials are intended to get you familiar with Git, ROS, MOOS-IvP, and using the all_seaing_vehicle autonomy suite!
+These tutorials are intended to get you familiar with Git, ROS, and using the all_seaing_vehicle autonomy suite!
 
 ## [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)
 
