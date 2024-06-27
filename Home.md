@@ -7,4 +7,4 @@ Tutorials including installation instructions and an introduction to ROS2 and MO
 
 ## [Documentation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Documentation)
 
-Full documentation for using all_seaing_vehicle ROS nodes and launch files.
+Full documentation for using all_seaing_vehicle.
