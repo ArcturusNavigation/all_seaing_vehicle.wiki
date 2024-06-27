@@ -1,6 +1,6 @@
 # Welcome to the all_seaing_vehicle Wiki!
 
-## [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
+## [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
 
 Tutorials including installation instructions and an introduction to ROS2 and MOOS-IvP.
 
