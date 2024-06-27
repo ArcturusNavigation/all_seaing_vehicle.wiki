@@ -6,7 +6,7 @@
 - [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
 
 ## Launch files
-- [General](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
+- [core](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
 
 ## Pixhawk/ArduPilot
 - More stuff will come!
