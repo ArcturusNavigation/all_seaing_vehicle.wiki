@@ -2,7 +2,7 @@
 
 ## [ROS2 Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/ROS2-Installation) or [Docker Installation](https://github.com/ArcturusNavigation/arcturus_docker)
 
-ROS2 installation steps require an Ubuntu 22.04 system, either a dual-boot or a virtual machine. If you don't already have a Linux machine, it is recommended that you use the Docker environment. However, simulation performance is better on native Linux machines.
+ROS 2 Humble installation requires Ubuntu 22.04. If you don't already have a Linux machine, it is recommended that you use the Docker environment. However, simulation performance is better on native Linux machines.
 
 ## [Installing all_seaing_vehicle](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installing-all_seaing_vehicle)
 
