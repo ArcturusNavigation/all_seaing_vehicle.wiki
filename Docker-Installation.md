@@ -1,0 +1,1 @@
+Follow the installation instructions [here](https://github.com/ArcturusNavigation/arcturus_docker)
