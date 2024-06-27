@@ -12,8 +12,6 @@
 - [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
 
 ## Launch files
-Launch files are used to launch a collection of ros2 nodes. They can be launched using the following command: `ros2 launch all_seaing_vehicle <launch_file_name>`.
-
 - [General](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/General-launch-files)
 - [vrx_2023](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/vrx_2023-launch-files)
 
