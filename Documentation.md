@@ -5,9 +5,6 @@
 - [perception](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/perception)
 - [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
 
-## Launch files
-- [core](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/core-launch-files)
-
 ## Pixhawk/ArduPilot
 - More stuff will come!
 - Let's also put GPS stuff here
