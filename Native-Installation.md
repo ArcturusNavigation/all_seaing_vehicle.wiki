@@ -41,6 +41,7 @@ git clone git@github.com:ArcturusNavigation/all_seaing_vehicle.git
 git clone https://github.com/mikedef/protobuf_client_ros2
 git clone https://github.com/mikedef/protobuf_client_interfaces
 git clone https://github.com/cra-ros-pkg/robot_localization
+git clone https://github.com/cmower/ros2-keyboard.git
 ```
 
 Note that you need to have your SSH key added to GitHub to clone `all_seaing_vehicle`.
@@ -87,7 +88,7 @@ rosdep update
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
-sudo apt install -y protobuf-compiler libb64-dev ros-humble-diagnostic-updater
+sudo apt install -y protobuf-compiler libb64-dev ros-humble-diagnostic-updater libsdl1.2-dev
 ```
 
 ## 5. Updating Protocol Buffers Gateway files
