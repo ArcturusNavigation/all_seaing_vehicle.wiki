@@ -12,7 +12,7 @@ Once everything is installed and running, if you're on macOS or Linux open a ter
     cd arcturus_docker
     docker compose pull
 
-Linux users may need to use `sudo` to run `docker compose`. The image is about 1GB compressed so this can take a couple minutes. Fortunately, you only need to do it once.
+Linux users may need to use `sudo` to run `docker compose`. The image is about 1GB compressed so this can take a couple minutes. Fortunately, you only need to do it once. Pre-built images are located [here](https://hub.docker.com/repository/docker/toyat522/arcturus/general).
 
 ## Starting Up
 
@@ -22,8 +22,6 @@ Once the image is pulled you can start it by running the following in your `arct
 
 Follow the instructions in the command prompt to connect via either a terminal or your browser.
 If you're using the browser interface, click "Connect" then right click anywhere on the black background to launch a terminal.
-
-Now you should have an Ubuntu Linux environment with ROS2 installed! However, note that you'll still need to clone all the required packages.
 
 ## Shutting Down
 
@@ -41,14 +39,6 @@ Any changes made to the your home folder in the docker image (`/home/arcturus`) 
 
 - In the graphical interface, you can move windows around by holding <kbd>Alt</kbd> or <kbd>Command</kbd> (depending on your OS) then clicking and dragging *anywhere* on a window. Use this to recover your windows if the title bar at the top of a window goes off screen.
 - You can edit files that are in the shared `home` directory using an editor on your host OS.
-
-## Custom Builds
-
-If you want to change the docker image and rebuild locally, all you need to do is add a `--build` flag:
-
-    docker compose up --build
-
-## [Pre-built Images](https://hub.docker.com/repository/docker/toyat522/arcturus/general)
 
 |Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|
 |:--|--:|
