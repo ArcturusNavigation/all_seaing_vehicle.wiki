@@ -49,6 +49,9 @@ Once you have the SSH key, go to [github.com](https://github.com). Click on your
 
 Go to the section called **SSH and GPG keys** and click **New SSH key** or **Add SSH key**.
 
-Put a descriptive label in the "Title" field, and paste your key in the "Key" field. Click **Add SSH key** once done. 
+Put a descriptive label in the "Title" field, and paste your key in the "Key" field. Click **Add SSH key** once done.
 
 > This page is based off of [Generating a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [Adding a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account?platform=linux) by GitHub.
+
+|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|Next: [Native Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Native-Installation) or [Docker Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Docker-Installation)|
+|:--|--:|
