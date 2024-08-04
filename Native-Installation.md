@@ -38,9 +38,7 @@ Next, clone the required packages for code development in `~/arcturus/dev_ws/src
 ```
 cd ~/arcturus/dev_ws/src
 git clone git@github.com:ArcturusNavigation/all_seaing_vehicle.git
-git clone https://github.com/mikedef/protobuf_client_ros2
-git clone https://github.com/mikedef/protobuf_client_interfaces
-git clone https://github.com/cra-ros-pkg/robot_localization
+git clone -b humble-devel https://github.com/cra-ros-pkg/robot_localization
 git clone https://github.com/cmower/ros2-keyboard.git
 ```
 
@@ -61,7 +59,7 @@ Clone the VRX repository in `~/arcturus/vrx_ws/src`:
 
 ```
 cd ~/arcturus/vrx_ws/src
-git clone https://github.com/osrf/vrx
+git clone git@github.com:ArcturusNavigation/vrx.git
 ```
 
 Then, install Gazebo Garden using the following commands:
@@ -80,24 +78,19 @@ sudo apt install -y gz-garden python3-sdformat13 ros-humble-ros-gzgarden ros-hum
 Remaining dependencies can be installed by running the following commands:
 
 ```
-sudo apt install -y python3-rosdep2
+sudo apt install -y python3-rosdep2 libsdl1.2-dev
 source /opt/ros/humble/setup.bash
 rosdep init
-cd ~/arcturus/dev_ws
 rosdep update
+cd ~/arcturus/dev_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
+```
+
+Additionally run these commands to install additional dependencies for the VRX simulation environment:
+
+```
 cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
-sudo apt install -y protobuf-compiler libb64-dev ros-humble-diagnostic-updater libsdl1.2-dev
-```
-
-## 5. Updating Protocol Buffers Gateway files
-
-Finally, we need to re-create the Protocol Buffers Gateway files that are used to communicate between ROS and MOOS to ensure they are up-to-date and match the installed protobuf-compiler version. To do this, run the following commands:
-
-```
-cd ~/arcturus/dev_ws/src/protobuf_client_ros2/include/protobuf_client
-protoc --cpp_out=. gateway.proto
 ```
 
 ## 6. Fix strange robot localization bug
