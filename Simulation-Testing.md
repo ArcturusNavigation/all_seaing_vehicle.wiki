@@ -1,4 +1,4 @@
-## Running the Launch File
+## Running the launch file
 
 To run the VRX simulation environment, run the following command. Remember to source your `setup.bash` file.
 
