@@ -17,7 +17,11 @@
         └── vrx
 ```
 
-## 1. Creating the file structure
+## 1. Install ROS 2 Humble
+
+Follow the instructions [here](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html) to install ROS 2 humble.
+
+## 2. Creating the file structure
 
 Create the `dev_ws` workspace by running the following command:
 
@@ -31,7 +35,7 @@ Create the `vrx_ws` workspace by running the following command (**NOTE:** the VR
 mkdir -p ~/arcturus/vrx_ws/src
 ```
 
-## 2. Cloning required packages for development workspace
+## 3. Cloning required packages for development workspace
 
 Next, clone the required packages for code development in `~/arcturus/dev_ws/src`:
 
@@ -51,7 +55,7 @@ git clone --recursive https://github.com/stereolabs/zed-ros2-wrapper
 git clone -b ros2 https://github.com/ros-drivers/velodyne.git
 ```
 
-## 3. [Optional] Installing required packages for simulation workspace
+## 4. [Optional] Installing required packages for simulation workspace
 
 This step is only required if running the Virtual RobotX simulation environment. Unfortunately, as of now (12/30/2023), the Gazebo Garden simulation environment does not support the ARM architecture, meaning it is unable to able to run on M1/M2 MacBooks even if using a virtual environment.
 
@@ -73,7 +77,7 @@ sudo apt update
 sudo apt install -y gz-garden python3-sdformat13 ros-humble-ros-gzgarden ros-humble-xacro
 ```
 
-## 4. Installing remaining dependencies
+## 5. Installing remaining dependencies
 
 Remaining dependencies can be installed by running the following commands:
 
@@ -93,7 +97,7 @@ cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 ```
 
-## 5. Fix strange robot localization bug
+## 6. Fix strange robot localization bug
 
 The robot_localization package has some strange bug when used in tandem with the simulator that causes it to throw an error since the very first GPS reading it gets is off the charts. We don't care about fixing the GPS value since it only happens at the very beginning, but we do have to make sure the error doesn't prevent the rest of the code from running. To fix this, find the `navsat_transform.cpp` file inside `robot_localization/src` and CTRL+F for the following: `GeographicLib::UTMUPS::Reverse`. Then replace that entire block of code with this:
 
