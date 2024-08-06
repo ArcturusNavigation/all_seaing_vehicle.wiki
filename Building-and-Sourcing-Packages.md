@@ -24,4 +24,21 @@ colcon build --merge-install
 
 ## Sourcing the Setup File
 
-To use 
+To use the package, you have to source the setup file of the workspace the package is in. To have access to the ROS 2 commands, you need to run this command on every new shell:
+
+```
+source /opt/ros/humble/setup.bash
+```
+
+Then, to use the all_seaing_vehicle packages, you have to source `dev_ws` by running this command:
+
+```
+source ~/arcturus/dev_ws/install/setup.bash
+```
+
+Finally, if you also installed the VRX simulation environment, source the `vrx_ws` as well:
+
+```
+source ~/arcturus/vrx_ws/install/setup.bash
+```
+
