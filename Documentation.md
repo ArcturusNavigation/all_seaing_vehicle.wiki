@@ -1,4 +1,4 @@
-## Nodes
+## Packages
 - [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
 - [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
 - [navigation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/navigation)
