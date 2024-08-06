@@ -1,24 +1,24 @@
 ## Building Packages Using Colcon
 
-Build `dev_ws` by running:
+Build `dev_ws` by running the following command. `colcon build` compiles the source code and installs necessary files of all packages in the workspace.
 
 ```
 cd ~/arcturus/dev_ws
 colcon build --symlink-install
 ```
 
-And build `vrx_ws` by running:
+If installed the VRX simulation environment, build `vrx_ws` by running:
 
 ```
 cd ~/arcturus/vrx_ws
 colcon build --merge-install
 ```
 
-**Note:** One main reason we separated `dev_ws` and `vrx_ws` is because `vrx` needs to be built using the `--merge-install` flag. This means every time we modify something, we need to re-build the packages, which can take a long time! Luckily, `dev_ws` can be built using the `--symlink-install` flag, which tells colcon to use [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link) rather than copying all the files when possible. This means changes to existing Python files will be automatically reflected *without* re-building all packages, which can be a huge time saver! C++ files will still need to be built, due to its nature of being a compiled language.
+**Note:** One main reason we separated `dev_ws` and `vrx_ws` is because `vrx` needs to be built using the `--merge-install` flag. This means every time we modify something, we need to re-build the packages, which can take a long time! Luckily, `dev_ws` can be built using the `--symlink-install` flag, which tells colcon to use [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link) rather than copying all the files when possible. This means changes to existing Python files will be automatically reflected *without* re-building all packages, which can be a huge time saver! C++ files will still need to be built due to its nature of being a compiled language.
 
 ## Sourcing the Setup File
 
-To use the package, you have to source the setup file of the workspace the package is in. To have access to the ROS 2 commands, you need to run this command on every new shell:
+To use a ROS package, you have to source the setup file of the workspace the package is in. Firstly, to have access to the ROS 2 commands, you need to run this command on every new shell:
 
 ```
 source /opt/ros/humble/setup.bash
@@ -30,9 +30,26 @@ Then, to use the all_seaing_vehicle packages, you have to source `dev_ws` by run
 source ~/arcturus/dev_ws/install/setup.bash
 ```
 
-Finally, if you also installed the VRX simulation environment, source the `vrx_ws` as well:
+Finally, if applicable, source `vrx_ws`:
 
 ```
 source ~/arcturus/vrx_ws/install/setup.bash
 ```
 
+## Adding the Commands to .bashrc
+
+Running these commands in every new terminal can be time-consuming, so it is recommended that you put them in your `.bashrc`, a shell script that runs every time a new terminal is opened.
+
+Open `~/.bashrc` using your favorite text editor. Some common ones are `nano`, `vim`, `neovim`, `emacs`, and `gedit`.
+
+```nano ~/.bashrc```
+
+Add the following lines to the end:
+
+```
+source /opt/ros/humble/setup.bash
+source ~/arcturus/dev_ws/install/setup.bash
+source ~/arcturus/vrx_ws/install/setup.bash
+```
+
+Save your new `.bashrc` and open a new terminal. Your new terminal should have ROS 2 and all_seaing_vehicle packages activated.
