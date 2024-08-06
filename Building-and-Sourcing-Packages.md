@@ -18,7 +18,7 @@ colcon build --merge-install
 
 ## Sourcing the Setup File
 
-To use a ROS package, you have to source the setup file of the workspace the package is in. Firstly, to have access to the ROS 2 commands, you need to run this command on every new shell:
+To use a ROS package, you have to source the setup file of the workspace the package is in. First, to have access to ROS 2 commands, you need to run this command on every new shell:
 
 ```
 source /opt/ros/humble/setup.bash
