@@ -12,7 +12,7 @@ Once everything is installed and running, if you're on macOS or Linux open a ter
     cd arcturus_docker
     docker compose pull
 
-Linux users may need to use `sudo` to run `docker compose`. The image is about 1GB compressed so this can take a couple minutes. Fortunately, you only need to do it once. Pre-built images are located [here](https://hub.docker.com/repository/docker/toyat522/arcturus/general).
+Linux users may need to use `sudo` to run `docker compose`. The image is about 1.5GB compressed so this can take a couple minutes. Fortunately, you only need to do it once. Pre-built images are located [here](https://hub.docker.com/repository/docker/toyat522/arcturus/general).
 
 ## Starting Up
 
