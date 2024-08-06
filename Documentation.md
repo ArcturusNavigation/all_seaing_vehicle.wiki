@@ -1,9 +1,14 @@
 ## Packages
-- [competitions](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/competitions)
-- [controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/controller)
-- [navigation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/navigation)
-- [perception](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/perception)
-- [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
+- [all_seaing_autonomy](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_autonomy)
+- [all_seaing_bringup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_bringup)
+- [all_seaing_controller](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_controller)
+- [all_seaing_description](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_description)
+- [all_seaing_driver](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_driver)
+- [all_seaing_interfaces](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_interfaces)
+- [all_seaing_navigation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_navigation)
+- [all_seaing_perception](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_perception)
+- [all_seaing_rviz_plugins](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_rviz_plugins)
+- [all_seaing_utility](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_utility)
 
 ## Pixhawk/ArduPilot
 
