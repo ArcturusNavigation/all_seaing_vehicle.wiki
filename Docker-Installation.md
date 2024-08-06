@@ -6,13 +6,20 @@ First install `git` and Docker according to your OS:
 - Windows: [Install git](https://git-scm.com/download/win) and then [install and launch Docker Desktop](https://docs.docker.com/desktop/windows/install/).
 - Linux: Make sure you have [git installed](https://git-scm.com/download/linux) and then [install Docker Engine for your distro](https://docs.docker.com/engine/install/#server) and install [Docker Compose V2](https://docs.docker.com/compose/cli-command/#install-on-linux).
 
-Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone and pull the image):
+Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone and pull the image:
 
     git clone --recurse-submodules https://github.com/ArcturusNavigation/arcturus_docker.git
     cd arcturus_docker
     docker compose pull
 
 Linux users may need to use `sudo` to run `docker compose`. The image is about 1.5GB compressed so this can take a couple minutes. Fortunately, you only need to do it once. Pre-built images are located [here](https://hub.docker.com/repository/docker/toyat522/arcturus/general).
+
+Make sure you are on the latest version of all_seaing_vehicle by changing directory into the submodule and switching to the `main` branch:
+
+```
+cd home/dev_ws/src/all_seaing_vehicle
+git checkout main
+``` 
 
 ## Starting Up
 
