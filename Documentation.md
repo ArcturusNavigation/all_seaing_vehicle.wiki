@@ -6,8 +6,8 @@
 - [utils](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/utils)
 
 ## Pixhawk/ArduPilot
-- More stuff will come!
-- Let's also put GPS stuff here
+
+TODO
 
 ## Resources
 - [ROS 2 Humble Documentation](https://docs.ros.org/en/humble/index.html)
