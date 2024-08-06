@@ -14,6 +14,12 @@ cd ~/arcturus/vrx_ws
 colcon build --merge-install
 ```
 
+You can also select packages to build by running the following command where `<packages_to_select>` is a space-separated list of packages that you would like to build.
+
+```
+colcon build --symlink-install --packages-select <packages_to_select>
+```
+
 **Note:** One main reason we separated `dev_ws` and `vrx_ws` is because `vrx` needs to be built using the `--merge-install` flag. This means every time we modify something, we need to re-build the packages, which can take a long time! Luckily, `dev_ws` can be built using the `--symlink-install` flag, which tells colcon to use [symbolic links](https://en.wikipedia.org/wiki/Symbolic_link) rather than copying all the files when possible. This means changes to existing Python files will be automatically reflected *without* re-building all packages, which can be a huge time saver! C++ files will still need to be built due to its nature of being a compiled language.
 
 ## Sourcing the setup file
