@@ -78,7 +78,7 @@ sudo apt install -y gz-garden python3-sdformat13 ros-humble-ros-gzgarden ros-hum
 Remaining dependencies can be installed by running the following commands:
 
 ```
-sudo apt install -y python3-rosdep2 libsdl1.2-dev
+sudo apt install -y python3-rosdep2 python3-colcon-common-extensions libsdl1.2-dev
 source /opt/ros/humble/setup.bash
 rosdep init
 rosdep update
