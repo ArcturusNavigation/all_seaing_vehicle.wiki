@@ -14,7 +14,7 @@ cd ~/arcturus/vrx_ws
 colcon build --merge-install
 ```
 
-You can also select packages to build by running the following command where `<packages_to_select>` is a space-separated list of packages that you would like to build.
+You can also select specific packages to build by running the following command where `<packages_to_select>` is a space-separated list of packages.
 
 ```
 colcon build --symlink-install --packages-select <packages_to_select>
