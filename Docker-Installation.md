@@ -8,7 +8,7 @@ First install `git` and Docker according to your OS:
 
 Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone and pull the image):
 
-    git clone https://github.com/ArcturusNavigation/arcturus_docker.git
+    git clone --recurse-submodules https://github.com/ArcturusNavigation/arcturus_docker.git
     cd arcturus_docker
     docker compose pull
 
