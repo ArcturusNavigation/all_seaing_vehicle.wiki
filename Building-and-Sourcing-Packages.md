@@ -1,11 +1,5 @@
 ## Building Packages Using Colcon
 
-Install [colcon](https://colcon.readthedocs.io/en/released/) using:
-
-```
-sudo apt install -y python3-colcon-common-extensions
-```
-
 Build `dev_ws` by running:
 
 ```
