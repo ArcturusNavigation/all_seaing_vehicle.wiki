@@ -43,7 +43,7 @@ If you're using the browser interface, click "Connect" then right click anywhere
 
 The username and password inside the container are both `arcturus`.
 
-To use graphical programs, navigate to the link printed when starting up the container. Once connected, right-click anywhere on the black screen to open up a terminal or RViz for robot visualizations and debugging.
+To use graphical programs, navigate to the link printed when starting up the container. Once connected, right-click anywhere on the black screen to open up a terminal or RViz for robot visualizations and debugging. Additionally, the command to run the simulation must be entered in the terminal in NoVNC.
 
 ## Shutting Down
 
