@@ -50,7 +50,15 @@ Open `~/.bashrc` using your favorite text editor. Some common ones are `nano`, `
 
 ```nano ~/.bashrc```
 
-Add the following lines to the end:
+Add the following lines to the end if you are using the **docker container**:
+
+```
+source /opt/ros/humble/setup.bash
+source ~/dev_ws/install/setup.bash
+source ~/vrx_ws/install/setup.bash
+```
+
+If you followed the **native installation** instructions, add the following:
 
 ```
 source /opt/ros/humble/setup.bash
