@@ -47,5 +47,27 @@ Any changes made to the your home folder in the docker image (`/home/arcturus`) 
 - In the graphical interface, you can move windows around by holding <kbd>Alt</kbd> or <kbd>Command</kbd> (depending on your OS) then clicking and dragging *anywhere* on a window. Use this to recover your windows if the title bar at the top of a window goes off screen.
 - You can edit files that are in the shared `home` directory using an editor on your host OS.
 
+## Custom Builds
+
+If you want to change the docker image and rebuild locally, all you need to do is add a `--build` flag:
+
+```
+docker compose up --build
+```
+
+**For autonomy leads:** If you need to make changes to the docker image saved in [Docker Hub](https://hub.docker.com/repository/docker/toyat522/arcturus/general), first commit the running container
+
+```
+docker container commit <container_name> toyat522/arcturus:<tag_name>
+```
+
+where `<container_name>` is the name of the container (which you can see using the `docker ps` command) and `<tag_name>` is `x86_64` for an `x86` machine (most Windows machines) and `aarch64` for machines with the ARM architecture (e.g. Apple silicon macs).
+
+Then push the container to Docker Hub
+
+```
+docker push toyat522/arcturus:<tag_name>
+```
+
 |Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|
 |:--|--:|
