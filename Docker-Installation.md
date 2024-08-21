@@ -70,7 +70,7 @@ docker compose up --build
 docker container commit <container_name> toyat522/arcturus:<tag_name>
 ```
 
-where `<container_name>` is the name of the container (which you can see using the `docker ps` command) and `<tag_name>` is `x86_64` for an `x86` machine (most Windows machines) and `aarch64` for machines with the ARM architecture (e.g. Apple silicon macs).
+where `<container_name>` is the name of the container (which you can see using the `docker ps` command) and `<tag_name>` is `x86_64` for an x86 machine (most Windows machines) and `aarch64` for machines with the ARM architecture (e.g. Apple silicon macs).
 
 Then push the container to Docker Hub
 
