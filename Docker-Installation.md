@@ -6,11 +6,20 @@ First install `git` and Docker according to your OS:
 - Windows: [Install git](https://git-scm.com/download/win) and then [install and launch Docker Desktop](https://docs.docker.com/desktop/windows/install/).
 - Linux: Make sure you have [git installed](https://git-scm.com/download/linux) and then [install Docker Engine for your distro](https://docs.docker.com/engine/install/#server) and install [Docker Compose V2](https://docs.docker.com/compose/cli-command/#install-on-linux).
 
-Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone and pull the image:
+Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone the repository:
 
-    git clone --recurse-submodules https://github.com/ArcturusNavigation/arcturus_docker.git
-    cd arcturus_docker
-    docker compose pull
+```
+git clone --recurse-submodules https://github.com/ArcturusNavigation/arcturus_docker.git
+```
+
+If you have a machine with the ARM architecture (primarily Apple silicon mac users), edit `docker-compose.yml` and replace `toyat522/arcturus:x86_64` with `toyat522/arcturus:aarch64`. You can skip this step if you have an x86 machine (most Windows machines).
+
+Finally, pull the docker image:
+
+```
+cd arcturus_docker
+docker compose pull
+```
 
 Linux users may need to use `sudo` to run `docker compose`. The image is about 1.5GB compressed so this can take a couple minutes. Fortunately, you only need to do it once. Pre-built images are located [here](https://hub.docker.com/repository/docker/toyat522/arcturus/general).
 
