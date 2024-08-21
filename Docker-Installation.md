@@ -39,6 +39,10 @@ Once the image is pulled you can start it by running the following in your `arct
 Follow the instructions in the command prompt to connect via either a terminal or your browser.
 If you're using the browser interface, click "Connect" then right click anywhere on the black background to launch a terminal.
 
+## Using Graphical Programs
+
+To use graphical programs, navigate to the link printed when starting up the container. Once connected, right-click anywhere on the black screen to open up a terminal or RViz for robot visualizations and debugging.
+
 ## Shutting Down
 
 To stop the image, run:
