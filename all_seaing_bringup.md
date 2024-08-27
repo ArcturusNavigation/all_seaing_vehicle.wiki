@@ -14,3 +14,9 @@ Launch arguments:
 
 ### vehicle.launch.py
 Launches a suite of ROS nodes to run on the boat. Should be launched after `shoreside.launch.py` is launched on the shore side computer.
+
+### vrx_gymkhana.launch.py
+Runs the `ghymkhana` VRX task.
+
+### vrx_wayfinding.launch.py
+Runs the `wayfinding` VRX task.
