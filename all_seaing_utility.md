@@ -9,6 +9,8 @@ Subscribed topics:
 Published topics:
 - `control_options`: an [all_seaing_interfaces/ControlMessage](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ControlMessage.msg) message with all the options for the control input.
 
+## Scripts
+
 ## rosbag_to_mp4.py
 Script to convert a rosbag image topic to an mp4.
 
