@@ -1,4 +1,6 @@
-## control_mux.py
+## Nodes
+
+### control_mux.py
 Selects the highest priority (lowest priority value) `control_options` and publish as `control_input`
 
 Subscribed topics:
@@ -7,7 +9,7 @@ Subscribed topics:
 Published topics:
 - `control_input`: an [all_seaing_interfaces/ControlMessage](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ControlMessage.msg) message with the chosen control input.
 
-## simple_controller.py
+### simple_controller.py
 P controller for a boat in differential drive configuration.
 
 Subscribed topics: 
@@ -22,7 +24,7 @@ Parameters:
 - `lower_thrust_limit`: double parameter. Thrust commands below this value gets clipped.
 - `upper_thrust_limit`: double parameter. Thrust commands above this value gets clipped.
 
-## xdrive_controller.py
+### xdrive_controller.py
 PID controller for a boat in X-drive configuration. The node stops when it stops hearing the heartbeat message or the boat is e-stopped.
 
 Subscribed topics:
