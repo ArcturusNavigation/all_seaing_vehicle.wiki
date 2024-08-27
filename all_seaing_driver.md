@@ -17,6 +17,9 @@ Node to receive thrust values and send it to the PixHawk.
 Subscribed topics:
 - `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [std_msgs/Int64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Int64.html) messages with thruster PWM commands.
 
+Parameters:
+- `front_right_port`, `front_left_port`, `back_right_port`, `back_left_port`: integer parameters defaulting to 2, 3, 4, and 5 respectively. The port where the thrusters are attached to on the PixHawk.
+
 Client:
 - `/mavros/cmd/command`: a [mavros_msgs/CommandLong](https://docs.ros.org/en/hydro/api/mavros/html/srv/CommandLong.html) service to send thrust commands to the PixHawk.
 
