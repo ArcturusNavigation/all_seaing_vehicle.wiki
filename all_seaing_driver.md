@@ -25,3 +25,9 @@ Node to publish the webcam image
 
 Published topics:
 - `webcam_image`: a [sensor_msgs/Image](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) message containing the webcam image.
+
+### zed2i_publisher.py
+Node to publish an image from the ZED camera without the ZED SDK.
+
+Published topics:
+- `zed_image`: a [sensor_msgs/Image](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) message containing the ZED image.
