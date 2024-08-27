@@ -8,3 +8,20 @@ Launches the MAVROS node to connect to the PixHawk.
 
 ### zed2i.launch.py
 Launches the ZED2i nodes to connect to the ZED2i camera. This is equivalent to `ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2i`.
+
+## Nodes
+
+### thrust_commander.py
+Node to receive thrust values and send it to the PixHawk.
+
+Subscribed topics:
+- `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [std_msgs/Int64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Int64.html) messages with thruster PWM commands.
+
+Client:
+- `/mavros/cmd/command`: a [mavros_msgs/CommandLong](https://docs.ros.org/en/hydro/api/mavros/html/srv/CommandLong.html) service to send thrust commands to the PixHawk.
+
+### webcam_publisher.py
+Node to publish the webcam image
+
+Published topics:
+- `webcam_image`: a [sensor_msgs/Image](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) message containing the webcam image.
