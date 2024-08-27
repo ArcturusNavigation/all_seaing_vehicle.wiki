@@ -16,7 +16,7 @@ Subscribed topics:
 - `asv_state`: an [all_seaing_interfaces/ASVState](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ASVState.msg) message containing the desired thrust and rudder.
 
 Published topics:
-- `thrusters/left/thrust`, `thrusters/right/thrust`: a [Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) message to send thruster commands.
+- `thrusters/left/thrust`, `thrusters/right/thrust`: a [std_msgs/Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) message to send thruster commands.
 
 Parameters:
 - `linear_scaling`: double parameter. The amount by which the desired thrust gets scaled.
@@ -34,8 +34,8 @@ Subscribed topics:
 - `/odometry/filtered`: a [nav_msgs/Odometry(https://docs.ros.org/en/diamondback/api/nav_msgs/html/msg/Odometry.html) message for linear and angular feedback. Used when `blind_linear` is false.
 
 Published topics:
-- `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [Int64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Int64.html) messages to send thruster PWM commands. Only used if `in_sim` is false.
-- `/wamv/thrusters/front_left/thrust`, `/wamv/thrusters/front_right/thrust`, `/wamv/thrusters/back_left/thrust`, `/wamv/thrusters/back_right/thrust`: [Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) messages to send thruster values. Only used if `in_sim` is true.
+- `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [std_msgs/Int64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Int64.html) messages to send thruster PWM commands. Only used if `in_sim` is false.
+- `/wamv/thrusters/front_left/thrust`, `/wamv/thrusters/front_right/thrust`, `/wamv/thrusters/back_left/thrust`, `/wamv/thrusters/back_right/thrust`: [std_msgs/Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) messages to send thruster values. Only used if `in_sim` is true.
 
 Parameters:
 - `in_sim`: boolean parameter. Set to true if in simulation, else set to false. This affects some internal settings.
