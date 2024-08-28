@@ -8,7 +8,7 @@
 │   ├── log (auto-generated during build)
 │   └── src
 │       ├── all_seaing_vehicle
-│       └── <other_packages> (e.g. robot_localization)
+│       └── <other_packages>
 └── vrx_ws
     ├── build (auto-generated during build)
     ├── install (auto-generated during build)
@@ -43,7 +43,7 @@ Next, clone the required packages for code development in `~/arcturus/dev_ws/src
 cd ~/arcturus/dev_ws/src
 git clone git@github.com:ArcturusNavigation/all_seaing_vehicle.git
 git clone -b humble-devel https://github.com/cra-ros-pkg/robot_localization
-git clone https://github.com/cmower/ros2-keyboard.git
+git clone https://github.com/ArcturusNavigation/ros2-keyboard.git
 ```
 
 Note that you need to have your SSH key added to GitHub to clone `all_seaing_vehicle`.
