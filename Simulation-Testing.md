@@ -9,7 +9,7 @@ ros2 launch all_seaing_bringup sim.launch.py
 A Gazebo simulation environment, RViz 3D visualizer, and a keyboard popup window will open up. If you have the keyboard popup window selected, you can press Enter to toggle between autonomous and teleop mode, and press Space to E-stop. While in teleop mode, use the WASDQE keys to control the boat.
 
 ## Force-quitting the simulation environment
-Typically, `ctrl+c` is enough to stop running the simulation. However, there are some occasions where `ctrl+c` gets "stuck" and nothing happens. In this case, press `ctrl+\` to force-quit.
+Typically, `ctrl+c` is enough to stop running the simulation. However, there are some occasions where `ctrl+c` gets "stuck." In this case, press `ctrl+\` to force-quit.
 
 When force-quitting, some processes . To kill unwanted processes, install `htop`, an interactive process viewer:
 ```
