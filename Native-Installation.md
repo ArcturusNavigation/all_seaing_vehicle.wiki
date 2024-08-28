@@ -1,4 +1,4 @@
-## Recommended File Structure
+## Recommended file structure
 
 ```
 ~/arcturus
