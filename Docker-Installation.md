@@ -30,7 +30,7 @@ cd home/dev_ws/src/all_seaing_vehicle
 git checkout main
 ``` 
 
-## Starting Up
+## Starting up
 
 Once the image is pulled you can start it by running the following in your `arcturus_docker` directory:
 
@@ -39,13 +39,13 @@ Once the image is pulled you can start it by running the following in your `arct
 Follow the instructions in the command prompt to connect via either a terminal or your browser.
 If you're using the browser interface, click "Connect" then right click anywhere on the black background to launch a terminal.
 
-## Using the Container
+## Using the container
 
 The username and password inside the container are both `arcturus`.
 
 To use graphical programs, navigate to the link printed when starting up the container. Once connected, right-click anywhere on the black screen to open up a terminal or RViz for robot visualizations and debugging. Additionally, the command to run the simulation must be entered in the terminal in NoVNC.
 
-## Shutting Down
+## Shutting down
 
 To stop the image, run:
 
@@ -53,7 +53,7 @@ To stop the image, run:
 
 If you try to rerun `docker compose up` without first running `docker compose down` the image may not launch properly.
 
-## Local Storage
+## Local storage
 
 Any changes made to the your home folder in the docker image (`/home/arcturus`) will be saved to the `arcturus_docker/home` directory your local machine but **ANY OTHER CHANGES WILL BE DELETED WHEN YOU RESTART THE DOCKER IMAGE**.
 
@@ -62,7 +62,7 @@ Any changes made to the your home folder in the docker image (`/home/arcturus`) 
 - In the graphical interface, you can move windows around by holding <kbd>Alt</kbd> or <kbd>Command</kbd> (depending on your OS) then clicking and dragging *anywhere* on a window. Use this to recover your windows if the title bar at the top of a window goes off screen.
 - You can edit files that are in the shared `home` directory using an editor on your host OS.
 
-## Custom Builds
+## Custom builds
 
 If you want to change the docker image and rebuild locally, all you need to do is add a `--build` flag:
 
