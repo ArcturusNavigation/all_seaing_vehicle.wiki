@@ -16,7 +16,7 @@ When force-quitting, some processes . To kill unwanted processes, install `htop`
 sudo apt update && sudo apt install htop
 ```
 
-Now run `htop` and navigate to the unfinished processes (look for anything with `gazebo` or `gz sim`) with the arrow keys and type `F9` to kill.
+Now run `htop` and navigate to the unfinished processes (look for anything with `gazebo` or `gz sim`) with the arrow keys and press `F9` to kill.
 
 |Back: [Building and Sourcing Packages](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Building-and-Sourcing-Packages)|Next: [Real-world Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Real%E2%80%90world-Testing)|
 |:--|--:|
