@@ -11,7 +11,7 @@ A Gazebo simulation environment, RViz 3D visualizer, and a keyboard popup window
 ## Force-quitting the simulation environment
 Typically, `ctrl+c` is enough to stop running the simulation. However, there are some occasions where `ctrl+c` gets "stuck." In this case, press `ctrl+\` to force-quit.
 
-When force-quitting, some processes . To kill unwanted processes, install `htop`, an interactive process viewer:
+When force-quitting, some processes (primarily gazebo) may continue to run in the background. To kill unwanted processes, install `htop`, an interactive process viewer:
 ```
 sudo apt update && sudo apt install htop
 ```
