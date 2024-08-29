@@ -10,10 +10,6 @@
 - [all_seaing_rviz_plugins](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_rviz_plugins)
 - [all_seaing_utility](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_utility)
 
-## Pixhawk/ArduPilot
-
-TODO
-
 ## Resources
 - [ROS 2 Humble Documentation](https://docs.ros.org/en/humble/index.html)
 - [ArduPilot Documentation](https://ardupilot.org/ardupilot)
