@@ -11,7 +11,7 @@ Published topics:
 
 ## Scripts
 
-## rosbag_to_mp4.py
+### rosbag_to_mp4.py
 Script to convert a rosbag image topic to an mp4.
 
 Arguments:
