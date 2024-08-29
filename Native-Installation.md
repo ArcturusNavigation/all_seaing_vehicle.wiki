@@ -97,5 +97,5 @@ cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 ```
 
-|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|
-|:--|--:|
+|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|Next: [VS Code Setup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/VS-Code-Setup)|
+|:--|:--:|--:|
