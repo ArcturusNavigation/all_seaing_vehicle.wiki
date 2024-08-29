@@ -12,6 +12,12 @@ ros2 launch all_seaing_driver mavros.launch.py
 
 If this doesn't work, you could be using a USB charge-only cable rather than a USB data cable. To confirm, on the computer running MAVROS, run `ls /dev/ttyACM*`. If `ttyACM0` does not exist, it is likely caused by a bad USB cable.
 
+If you are running into the error `FCU: DeviceError:serial:open: Permission Denied`, run
+
+```
+sudo chmod a+rw /dev/ttyACM0
+```
+
 Once the MAVROS node is spun up and connected, confirm that MAVROS topics are listed when running `ros2 topic list`. Then, to send thruster commands, run
 
 ```
@@ -23,6 +29,7 @@ ros2 run mavros mav cmd long 183 <port_number> <pwm_value> 0 0 0 0 0
 **Note:** The pwm values are the times the signal is "on" in microseconds where the signal period is 20 ms (50 Hz).
 
 The thrusters make a beeping sound when the first command is received but they do not start spinning until the second command. You can also visualize the servo outputs using
+
 
 ```
 ros2 topic echo /mavros/rc/out
@@ -48,6 +55,12 @@ On the onboard computer, run:
 
 ```
 ros2 launch all_seaing_bringup vehicle.launch.py
+```
+
+Again, if you see `FCU: DeviceError:serial:open: Permission Denied`, run
+
+```
+sudo chmod a+rw /dev/ttyACM0
 ```
 
 This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. Now you should be able to control the boat using the keyboard!
