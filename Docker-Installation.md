@@ -84,5 +84,5 @@ Then push the container to Docker Hub
 docker push toyat522/arcturus:<tag_name>
 ```
 
-|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|
-|:--|--:|
+|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|Next: [VS Code Setup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/VS-Code-Setup)|
+|:--|:--:|--:|
