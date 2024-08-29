@@ -65,5 +65,39 @@ sudo chmod a+rw /dev/ttyACM0
 
 This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. Now you should be able to control the boat using the keyboard!
 
+## Recording data
+
+Since rosbags can take a lot of storage space, we record data using a flash drive or an external hard drive. To perform this headless (no GUI), first, check the device name using `lsblk`. Find the new device name that pops up after plugging in an external drive (typically `sda` but can vary).
+
+Then, create the mount point directory:
+
+```
+sudo mkdir -p /media/$USER/usb-drive
+```
+
+And mount the drive (replace `sda` with your device name)
+
+```
+sudo mount -o umask=0 /dev/sda /media/$USER/usb-drive
+```
+
+Now the `/media/$USER/usb-drive` directory should contain the contents of your external drive. Any data added to this directory is stored in your drive. To record data, run
+
+```
+ros2 bag record -o <name_of_bagfile> <topics>
+```
+
+where `<topics>` is a space-separated list of topics to record. To play the data, run
+
+```
+ros2 bag play -l <name_of_bagfile>
+```
+
+Once you are done with the drive, don't forget to eject:
+
+```
+sudo eject /media/$USER/usb-drive
+```
+
 |Back: [Simulation Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Simulation-Testing)|Top: [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)|
 |:--|--:|
