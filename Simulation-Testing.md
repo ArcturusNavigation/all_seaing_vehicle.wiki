@@ -16,7 +16,7 @@ When force-quitting, some processes (primarily gazebo) may continue to run in th
 sudo apt update && sudo apt install htop
 ```
 
-Now run `htop` and navigate to the unfinished processes (look for anything with `gazebo` or `gz sim`) with the arrow keys and press `F9` to kill.
+Now run `htop` and navigate to the unfinished processes (look for anything with `gazebo` or `gz sim`) with the arrow keys and press `F9` then `9` to kill.
 
 |Back: [Building and Sourcing Packages](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Building-and-Sourcing-Packages)|Top: [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)|Next: [Real-world Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Real%E2%80%90world-Testing)|
 |:--|:--:|--:|
