@@ -1,5 +1,7 @@
 We use SSH to connect to GitHub. Please ask one of the Autonomy Team Leads if you do not have access to the all_seaing_vehicle repository.
 
+DO THIS: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+
 ## 1. Checking for existing SSH keys
 Before generating a new SSH key, first check if you have one already. 
 
