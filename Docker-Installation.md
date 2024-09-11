@@ -9,7 +9,7 @@ First install `git` and Docker according to your OS:
 Once everything is installed and running, if you're on macOS or Linux open a terminal and if you're on Windows open a PowerShell. Then clone the repository:
 
 ```
-git clone --recurse-submodules https://github.com/ArcturusNavigation/arcturus_docker.git
+git clone --recurse-submodules git@github.com:ArcturusNavigation/arcturus_docker.git
 ```
 
 If you have a machine with the ARM architecture (primarily Apple silicon mac users), edit `docker-compose.yml` and replace `toyat522/arcturus:x86_64` with `toyat522/arcturus:aarch64`. You can skip this step if you have an x86 machine (most Windows machines).
