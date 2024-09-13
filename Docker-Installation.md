@@ -26,7 +26,7 @@ Linux users may need to use `sudo` to run `docker compose`. The image is about 1
 Make sure you are on the latest version of all_seaing_vehicle by changing directory into the submodule and switching to the `main` branch:
 
 ```
-cd home/dev_ws/src/all_seaing_vehicle
+cd home/arcturus/dev_ws/src/all_seaing_vehicle
 git checkout main
 ``` 
 
