@@ -93,6 +93,11 @@ where `<topics>` is a space-separated list of topics to record. To play the data
 ros2 bag play -l <name_of_bagfile>
 ```
 
+Before ejecting, make sure the sync to the USB drive in complete. You can see the progress using this command:
+```
+watch -d grep -e Dirty: -e Writeback: /proc/meminfo
+```
+
 Once you are done with the drive, don't forget to eject:
 
 ```
