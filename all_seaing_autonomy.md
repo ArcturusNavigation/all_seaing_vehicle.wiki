@@ -11,4 +11,5 @@ Published topics:
 * `waypoint_markers`: a [visualization_msgs/msg/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message that is used to visualize the buoy pairs and the "acceptable" area that the robot should go through, in RViz.
 
 Parameters:
-* `safe_margin`: the radius around the buoys that the robot should avoid to not crash.
+* `safe_margin`: the radius around the buoys that the robot should avoid to not crash, defaults to 0
+* `color_label_mappings_file`: a string parameter, the path of the file that contains the mappings from colors to labels, defaults to `all_seaing_bringup/config/perception/color_label_mappings.yaml`
