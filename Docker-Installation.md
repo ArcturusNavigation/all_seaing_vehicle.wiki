@@ -14,7 +14,9 @@ git clone --recurse-submodules git@github.com:ArcturusNavigation/arcturus_docker
 
 > **If you are on MacOS with Apple Silicon (M series) or any ARM-based machine and would like to run the simulation:**
 > edit `docker-compose.yml` and keep the `image` field as `toyat522/arcturus:x86_64` (if you followed an earlier version of this guide, you might have set it to the aarch64 version -- you should change it to x88x64)
-> Then, Add a `platform: linux/amd64` field. 
+> Then, Add a `platform: linux/amd64` field.
+> 
+> You may find it helpful to increase the amount of RAM allocated to Docker to make the simulation run faster.
 
 Finally, pull the docker image:
 
