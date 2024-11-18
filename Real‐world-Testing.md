@@ -49,7 +49,7 @@ Next, SSH into the onboard computer:
 ssh arcturus@<IP_ADDRESS>
 ```
 
-Replace `<IP_ADDRESS>` with the IP address of the onboard computer. You can check the IP address using the `ip addr` command.
+Replace `<IP_ADDRESS>` with the IP address of the onboard computer (at the time of writing this, it is `192.168.1.4`). You can check the IP address using the `ip addr` command.
 
 On the onboard computer, run:
 
