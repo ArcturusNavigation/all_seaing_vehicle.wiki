@@ -26,6 +26,15 @@ Finally, use the following command if you want to remove entries from the routin
 nmcli con modify <profile_name> -ipv4.routes "<your_ip_address>/32 0.0.0.0"
 ```
 
+## Camera-LiDAR Calibration
+
+To accurately overlay the point cloud to the camera image, we need to know the extrinsic matrix which expresses the relative pose between the camera and the LiDAR. While there are many packages which performs this calibration, most are deprecated and/or difficult to use. A recent and previously tested package is [Direct Visual LiDAR Calibration](https://koide3.github.io/direct_visual_lidar_calibration/) which also has a nice property of being target-less, meaning we do not require a calibration board. Its installation and usage is outlined clearly in the package's documentation. Here are some tips for an accurate calibration:
+- Each bagfile should be approximately 30-40 seconds
+- You should collect 5-10 rosbags for best results
+- Each bagfile should capture a different environment or perspective
+- The captured environment should have clear features to easily identify point cloud to image correspondences (doors, windows, etc)
+- SuperGlue does not perform well on data collected indoors. Check the point cloud to image correspondence images to make sure they make sense. If not, manual initial estimates may result in better performance.
+
 ## Running the LiDAR
 
 If using the HDL-32E, use the following command:
