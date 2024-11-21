@@ -38,6 +38,8 @@ To accurately overlay the point cloud to the camera image, we need to know the e
 
 **Note:** The ZED wrapper publishes the `camera_info` distortion model as `rational_polynomial` and not `plumb_bob`, which causes the package to error-out. To fix this, replace the if-statement inside the `create_camera` function in `create_camera.cpp` with `if (camera_model == "plumb_bob" || "rational_polynomial")`.
 
+Finally, to update the transforms, replace the values in `all_seaing_description/launch/static_transforms.launch.py` with the new values in `calib.json`.
+
 ## Running the LiDAR
 
 If using the HDL-32E, use the following command:
