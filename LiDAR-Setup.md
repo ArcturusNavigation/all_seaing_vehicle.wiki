@@ -28,12 +28,15 @@ nmcli con modify <profile_name> -ipv4.routes "<your_ip_address>/32 0.0.0.0"
 
 ## Camera-LiDAR Calibration
 
-To accurately overlay the point cloud to the camera image, we need to know the extrinsic matrix which expresses the relative pose between the camera and the LiDAR. While there are many packages which performs this calibration, most are deprecated and/or difficult to use. A recent and previously tested package is [Direct Visual LiDAR Calibration](https://koide3.github.io/direct_visual_lidar_calibration/) which also has a nice property of being target-less, meaning we do not require a calibration board. Its installation and usage is outlined clearly in the package's documentation. Here are some tips for an accurate calibration:
-- Each bagfile should be approximately 30-40 seconds
-- You should collect 5-10 rosbags for best results
+To accurately overlay the point cloud to the camera image, we need to know the extrinsic matrix which expresses the relative pose between the camera and the LiDAR. While there are many packages which performs this calibration, most are deprecated and/or difficult to use. A recent and previously tested package is [Direct Visual LiDAR Calibration](https://koide3.github.io/direct_visual_lidar_calibration/) which also has a nice property of being target-less, meaning we do not require a calibration board. Its installation and usage is outlined clearly in the package's documentation. Here are some notes and tips for an accurate calibration:
+- You can install GTSAM using the pre-built binaries rather than building from source by running `sudo apt install ros-humble-gtsam`
+- For 16-beam LiDARs (e.g. VLP-16), collect 5-10 bagfiles which are approximately 30-40 seconds long
+- For LiDARs with more beams (e.g. HDL-32E), you can collect less and shorter bagfiles (10-20 seconds)
 - Each bagfile should capture a different environment or perspective
 - The captured environment should have clear features to easily identify point cloud to image correspondences (doors, windows, etc)
-- SuperGlue does not perform well on data collected indoors. Check the point cloud to image correspondence images to make sure they make sense. If not, manual initial estimates may result in better performance.
+- If using SuperGlue, check the point cloud to image correspondence images to make sure they make sense. If not, manual initial estimates may result in better performance, especially for 16-beam LiDARs.
+
+**Note:** The ZED wrapper publishes the `camera_info` distortion model as `rational_polynomial` and not `plumb_bob`, which causes the package to error-out. To fix this, replace the if-statement inside the `create_camera` function in `create_camera.cpp` with `if (camera_model == "plumb_bob" || "rational_polynomial")`.
 
 ## Running the LiDAR
 
