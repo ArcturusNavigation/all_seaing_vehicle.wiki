@@ -82,7 +82,7 @@ docker container commit <container_name> toyat522/arcturus:<tag_name>
 
 where `<container_name>` is the name of the container (which you can see using the `docker ps` command) and `<tag_name>` is `x86_64` for an x86 machine (most Windows machines) and `aarch64` for machines with the ARM architecture (e.g. Apple silicon macs).
 
-**Note:** If the VNC is running into issues after the new push, remove the `/tmp/.X1-lock` file.
+**Note:** If the VNC is running into issues after the new push, remove the `/tmp/.X1-lock` file before committing the container.
 
 Then push the container to Docker Hub
 
