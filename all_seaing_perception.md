@@ -95,9 +95,6 @@ Published Topics:
 
 Parameters:
 * `bbox_object_margin`: the margin to add to the detected object's bounding box when checking if a projected 3D point is in it, defaults to 0.0
-* `camera_info_topic`: the topic containing the information about the camera (used for the projections), defaults to "/wamv/sensors/cameras/front_left_camera_sensor/camera_info"
-* `camera_topic`: the topic containing the camera image, defaults to `/wamv/sensors/cameras/front_left_camera_sensor/image_raw`
-* `lidar_topic`: the topic containing the LiDAR points, defaults to `/wamv/sensors/lidars/lidar_wamv_sensor/points`
 * `color_label_mappings_file`: the path to the YAML file containing the mappings from colors to labels, defaults to `all_seaing_bringup/config/perception/color_label_mappings.yaml`
 * `matching_weights_file`: the path to the YAML file containing the weights of aspects of the optimality metric used to select the best cluster-image segment pair, defaults to `all_seaing_bringup/config/perception/matching_weights.yaml`
 * `contour_matching_color_ranges_file`: the path to the YAML file containing the mappings from colors to HSV value ranges for color segmentation and cluster-contour optimization/matching, defaults to `all_seaing_bringup/config/perception/contour_matching_color_ranges_file.yaml`
