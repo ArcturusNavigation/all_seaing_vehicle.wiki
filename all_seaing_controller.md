@@ -9,6 +9,23 @@ Subscribed topics:
 Published topics:
 - `cmd_vel`: a [geometry_msgs/Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html) message with the chosen control input.
 
+### controller_server.py
+Hosts ROS action servers for controlling the boat (e.g waypoint following) with an internal PID controller.
+
+Subscribed topics:
+- 
+
+Published topics:
+- 
+
+Parameters:
+- `global_frame_id`: string parameter. Specifies the id of the global frame. Defaults to `odom`.
+- `Kpid_x`, `Kpid_y`, `Kpid_theta`: double array parameters.
+- `max_vel`: double array parameter
+
+Action servers:
+- 
+
 ### xdrive_controller.py
 Converts the `cmd_vel` Twist message to thruster values based on the boat's dimensions and the center of mass.
 
