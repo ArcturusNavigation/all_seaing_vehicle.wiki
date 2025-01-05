@@ -28,10 +28,10 @@ Action servers:
 - `waypoint`: an [all_seaing_interfaces/Waypoint](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/action/Waypoint.action) action server for following the requested `[x, y, theta]` values. The theta value can be ignored if `ignore_theta = True`. The `threshold` values determine how close the robot must be to the target `[x, y, theta]` for the service to be completed.
 
 ### xdrive_controller.py
-Converts the `cmd_vel` Twist message to thruster values based on the boat's dimensions and the center of mass.
+Converts the `cmd_vel` Twist message to thruster values based on the boat's dimensions and the center of mass. See [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/X%E2%80%90Drive-Controller) for the detailed math.
 
 Subscribed topics:
-- `cmd_vel`: a [geometry_msgs/Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html) message with the robot's velocity. See [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/X%E2%80%90Drive-Controller) for the detailed math.
+- `cmd_vel`: a [geometry_msgs/Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html) message with the robot's velocity.
 
 Published topics:
 - `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [std_msgs/Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) messages to send thruster PWM commands.
