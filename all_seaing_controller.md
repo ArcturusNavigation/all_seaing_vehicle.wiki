@@ -37,7 +37,7 @@ Published topics:
 - `thrusters/front_left/thrust`, `thrusters/front_right/thrust`, `thrusters/back_left/thrust`, `thrusters/back_right/thrust`: [std_msgs/Float64](https://docs.ros.org/en/lunar/api/std_msgs/html/msg/Float64.html) messages to send thruster PWM commands.
 
 Parameters:
-- `front_right_xy`, `back_left_xy`, `front_left_xy`, `back_right_xy`: double array parameters. The `[x, y]` coordinates of each thruster. The positive `x` direction corresponds to the "forward" direction and the positive `y` direction corresponds to the "right" direction.
+- `front_right_xy`, `back_left_xy`, `front_left_xy`, `back_right_xy`: double array parameters. The `[x, y]` coordinates of each thruster. The positive `x` direction corresponds to the "forward" direction and the positive `y` direction corresponds to the "left" direction.
 - `thruster_angle`: double parameter. Angle of the thrusters in degrees (e.g. 60 if facing 15 degrees "more forward").
 - `drag_constants`: double array parameter. The empirically determined `[x, y, theta]` constants representing the value $\frac{1}{2}\rho c_dA$ where $\rho$ is the fluid density, $c_d$ is the drag coefficient, and $A$ is the reference area.
 - `output_range`: double array parameter. The `[min, max]` range of the output thruster values (e.g. `[1100, 1900]` for the pixhawk PWM range).
