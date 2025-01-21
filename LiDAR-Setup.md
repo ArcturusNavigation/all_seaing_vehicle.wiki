@@ -36,7 +36,7 @@ To accurately overlay the point cloud to the camera image, we need to know the e
 - The captured environment should have clear features to easily identify point cloud to image correspondences (doors, windows, etc)
 - If using SuperGlue, check the point cloud to image correspondence images to make sure they make sense. If not, manual initial estimates may result in better performance, especially for 16-beam LiDARs.
 
-**Note:** The ZED wrapper publishes the `camera_info` distortion model as `rational_polynomial` and not `plumb_bob`, which causes the package to error-out. To fix this, replace the if-statement inside the `create_camera` function in `create_camera.cpp` with `if (camera_model == "plumb_bob" || "rational_polynomial")`.
+**Note:** The ZED wrapper publishes the `camera_info` distortion model as `rational_polynomial` and not `plumb_bob`, which causes the package to error-out. To fix this, replace the if-statement inside the `create_camera` function in `create_camera.cpp` with `if (camera_model == "plumb_bob" || camera_model == "rational_polynomial")`.
 
 Finally, to update the transforms, replace the values in `all_seaing_description/launch/static_transforms.launch.py` with the new values in `calib.json`.
 
