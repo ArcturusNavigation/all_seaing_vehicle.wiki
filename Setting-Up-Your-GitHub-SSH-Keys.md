@@ -55,5 +55,5 @@ Put a descriptive label in the "Title" field, and paste your key in the "Key" fi
 
 > This page is based off of [Generating a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [Adding a New SSH Key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account?platform=linux) by GitHub.
 
-| Top: [[Installation]] | Next: [[Native Installation\|Native Installation]] or [[Docker-Installation\|Docker Installation]] |
+| Top: [[Installation]] | Next: [[Native-Installation\|Native Installation]] or [[Docker-Installation\|Docker Installation]] |
 | :-------------------- | -------------------------------------------------------------------------------------------------: |
