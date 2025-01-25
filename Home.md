@@ -2,6 +2,6 @@
 
 ## [[Installation]]
 
-## [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)
+## [[Tutorials]]
 
-## [Documentation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Documentation)
+## [[Documentation]]
