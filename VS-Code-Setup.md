@@ -45,5 +45,5 @@ Here is an example `c_cpp_properties.json`:
 }
 ```
 
-|Back: [Native Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Native-Installation) or [Docker Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Docker-Installation)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|
-|:--|--:|
+| Back: [[Native-Installation\|Native Installation]] or [[Docker-Installation\|Docker Installation]] | Top: [[Installation]] |
+| :------------------------------------------------------------------------------------------------- | --------------------: |

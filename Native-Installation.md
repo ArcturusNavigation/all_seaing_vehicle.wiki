@@ -42,7 +42,6 @@ Next, clone the required packages for code development in `~/arcturus/dev_ws/src
 ```
 cd ~/arcturus/dev_ws/src
 git clone git@github.com:ArcturusNavigation/all_seaing_vehicle.git
-git clone -b humble-devel https://github.com/cra-ros-pkg/robot_localization
 git clone https://github.com/ArcturusNavigation/ros2-keyboard.git
 ```
 
@@ -82,7 +81,7 @@ sudo apt install -y gz-garden python3-sdformat13 ros-humble-ros-gzgarden ros-hum
 Remaining dependencies can be installed by running the following commands:
 
 ```
-sudo apt install -y python3-rosdep2 python3-colcon-common-extensions libsdl1.2-dev
+sudo apt install -y python3-rosdep2 python3-colcon-common-extensions libsdl1.2-dev ros-humble-robot-localization
 source /opt/ros/humble/setup.bash
 rosdep init
 rosdep update
@@ -97,5 +96,5 @@ cd ~/arcturus/vrx_ws
 rosdep install --from-paths src --ignore-src -r -y --rosdistro humble
 ```
 
-|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|Next: [VS Code Setup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/VS-Code-Setup)|
-|:--|:--:|--:|
+| Back: [[Setting-Up-Your-GitHub-SSH-Keys\|Setting Up Your GitHub SSH Keys]] | Top: [[Installation]] | Next: [[VS-Code-Setup\|VS Code Setup]] |
+| :------------------------------------------------------------------------- | :-------------------: | -------------------------------------: |

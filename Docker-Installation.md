@@ -13,8 +13,7 @@ git clone --recurse-submodules git@github.com:ArcturusNavigation/arcturus_docker
 ```
 
 > **If you are on MacOS with Apple Silicon (M series) or any ARM-based machine and would like to run the simulation:**
-> edit `docker-compose.yml` and keep the `image` field as `toyat522/arcturus:x86_64` (if you followed an earlier version of this guide, you might have set it to the aarch64 version -- you should change it to x88x64)
-> Then, Add a `platform: linux/amd64` field.
+> edit `docker-compose.yml` and modify the `image` field as `toyat522/arcturus:aarch64` 
 > 
 > You may find it helpful to increase the amount of RAM allocated to Docker to make the simulation run faster.
 
@@ -90,5 +89,6 @@ Then push the container to Docker Hub
 docker push toyat522/arcturus:<tag_name>
 ```
 
-|Back: [Setting Up Your GitHub SSH Keys](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Setting-Up-Your-GitHub-SSH-Keys)|Top: [Installation](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Installation)|Next: [VS Code Setup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/VS-Code-Setup)|
-|:--|:--:|--:|
+| Back: [[Setting-Up-Your-GitHub-SSH-Keys\|Setting Up Your GitHub SSH Keys]] | Top: [[Installation]] | Next: [[VS-Code-Setup\|VS Code Setup]] |
+| :------------------------------------------------------------------------- | :-------------------: | -------------------------------------: |
+|                                                                            |                       |                                        |
