@@ -1,7 +1,7 @@
-## [Building and Sourcing Packages](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Building-and-Sourcing-Packages)
+## [Building and Sourcing Packages](Building-and-Sourcing-Packages)
 
-## [Simulation Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Simulation-Testing)
+## [Simulation Testing](Simulation-Testing)
 
-## [LiDAR Setup](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/LiDAR-Setup)
+## [LiDAR Setup](LiDAR-Setup)
 
-## [Real-world Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Real%E2%80%90world-Testing)
+## [Real-world Testing](Real%E2%80%90world-Testing)
