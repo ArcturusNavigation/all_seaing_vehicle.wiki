@@ -1,5 +1,5 @@
 ## General Information
-- [[X-Drive-Controller|X-Drive Controller]]
+- [[X-Drive-Controller|X Drive Controller]]
 
 ## Packages
 - [all_seaing_autonomy](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_autonomy)
