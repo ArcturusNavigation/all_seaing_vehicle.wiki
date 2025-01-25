@@ -1,6 +1,6 @@
 ## Robot Dynamics Model
 
-![boat model diagram](https://drive.google.com/uc?id=1BYSTwOaFpIwNa9suwT1rWu7Lp5dg9uZU)
+![boat model diagram](./assets/xdrive.jpg)
 
 We define the force from a given thruster $T$ as $F_T$ and its $x$ and $y$ components as $F_{Tx}$ and $F_{Ty}$. The xy location of the corresponding thruster is defined as $\Delta x_T$ and $\Delta y_T$, its angle from the center of mass as $\phi_T=\frac{\Delta x_T}{\Delta y_T}$, and its distance from the boat's center of mass as $r_T=\sqrt{\Delta x_T^2+\Delta y_T^2}$. Finally, the angle of the thrusters are given by $\theta$, and the drag force is calculated as
 
@@ -51,5 +51,3 @@ $$\text{s.t. } u\in[-1,1],\quad Bu=Cv^2$$
 
 ## References
 [1] D. A. Klahn, “Design and Implementation of Control and Perception Subsystems for an Autonomous Surface Vehicle for Aquaculture,” Mit.edu, Jun. 2023, doi: https://hdl.handle.net/1721.1/151394.
-
-‌
