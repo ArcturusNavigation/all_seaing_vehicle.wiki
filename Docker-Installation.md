@@ -89,6 +89,5 @@ Then push the container to Docker Hub
 docker push toyat522/arcturus:<tag_name>
 ```
 
-| Back: [[Setting-Up-Your-GitHub-SSH-Keys\|Setting Up Your GitHub SSH Keys]] | Top: [[Installation]] | Next: [[VS-Code-Setup\|VS Code Setup]] |
-| :------------------------------------------------------------------------- | :-------------------: | -------------------------------------: |
-|                                                                            |                       |                                        |
+| Back: [Setting Up Your GitHub SSH Keys](Setting-Up-Your-GitHub-SSH-Keys) | Top: [[Installation]] | Next: [VS Code Setup](VS-Code-Setup) |
+| :----------------------------------------------------------------------- | :-------------------: | -----------------------------------: |

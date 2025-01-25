@@ -45,5 +45,5 @@ Here is an example `c_cpp_properties.json`:
 }
 ```
 
-| Back: [Native-Installation](Native-Installation.md) or [Docker Installation](Docker-Installation) | Top: [[Installation]] |
+| Back: [Native Installation](Native-Installation) or [Docker Installation](Docker-Installation) | Top: [[Installation]] |
 | :--------------------------------------------------------------------------------------------- | --------------------: |
