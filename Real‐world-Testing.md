@@ -103,6 +103,3 @@ Once you are done with the drive, don't forget to eject:
 ```
 sudo eject /media/$USER/usb-drive
 ```
-
-|Back: [Simulation Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Simulation-Testing)|Top: [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)|
-|:--|--:|

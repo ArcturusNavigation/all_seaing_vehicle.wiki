@@ -59,6 +59,3 @@ source ~/arcturus/vrx_ws/install/setup.bash
 ```
 
 Save your new `.bashrc` and open a new terminal. Your new terminal should have ROS 2 and all_seaing_vehicle packages activated.
-
-|Top: [Tutorials](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Tutorials)|Next: [Simulation Testing](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/Simulation-Testing)|
-|:--|--:|
