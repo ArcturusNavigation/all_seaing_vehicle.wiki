@@ -28,7 +28,7 @@ Action servers:
 - `waypoint`: an [all_seaing_interfaces/Waypoint](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/action/Waypoint.action) action server for following the requested `[x, y, theta]` values. The theta value can be ignored if `ignore_theta = True`. The `threshold` values determine how close the robot must be to the target `[x, y, theta]` for the service to be completed.
 
 ### xdrive_controller.py
-Converts the `cmd_vel` Twist message to thruster values based on the boat's dimensions and the center of mass. See [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/X%E2%80%90Drive-Controller) for the detailed math.
+Converts the `cmd_vel` Twist message to thruster values based on the boat's dimensions and the center of mass. See [here](X%E2%80%90Drive-Controller) for the detailed math.
 
 Subscribed topics:
 - `cmd_vel`: a [geometry_msgs/Twist](https://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/Twist.html) message with the robot's velocity.
