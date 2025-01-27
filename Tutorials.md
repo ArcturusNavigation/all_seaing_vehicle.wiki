@@ -2,6 +2,8 @@
 
 ## [Simulation Testing](Simulation-Testing)
 
+## [Stereo Camera Setup](Stereo-Camera-Setup)
+
 ## [LiDAR Setup](LiDAR-Setup)
 
 ## [Real-world Testing](Real%E2%80%90world-Testing)
