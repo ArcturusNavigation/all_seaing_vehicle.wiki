@@ -6,4 +6,6 @@
 
 ## [LiDAR Setup](LiDAR-Setup)
 
+## [Localization for Indoor Testing](Localization-for-Indoor-Testing)
+
 ## [Real-world Testing](Real%E2%80%90world-Testing)
