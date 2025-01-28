@@ -12,7 +12,7 @@ You can take note of your IP address using the `ip addr` command. You should now
 ssh arcturus@<IP_ADDRESS>
 ```
 
->**Note:** if you connected the onboard computer to the `MIT SECURE` network, it may remember that and automatically connect to `MIT SECURE` instead of the desired `arcturus` network. Before tests, it may be beneficial to forget the `MIT SECURE` WiFi network on the onboard computer (or you can bring a portable display, keyboard, and mouse and manually connect to the `arcturus` network).
+>If you connected the onboard computer to the `MIT SECURE` network, it may remember that and automatically connect to `MIT SECURE` instead of the desired `arcturus` network. Before tests, it may be beneficial to forget the `MIT SECURE` WiFi network on the onboard computer (or you can bring a portable display, keyboard, and mouse and manually connect to the `arcturus` network).
 
 ### Commercial Long Range Radio (LoRa) connection
 
@@ -34,7 +34,7 @@ ros2 run all_seaing_driver onshore_lora_controller.py
 
 Now the two computers are able to communicate via UART (a serial communication protocol)!
 
->**Note:** it is important that you run `rover_lora_controller.py` before `onshore_lora_controller.py` for the serial communication to work as intended.
+>It is important that you run `rover_lora_controller.py` before `onshore_lora_controller.py` for the serial communication to work as intended.
 
 ### Custom-made LoRa connection
 
@@ -104,7 +104,7 @@ ros2 launch all_seaing_bringup shoreside.launch.py
 
 This should open up RViz and a keyboard popup window. The controls should match the simulation. Additionally, a `/heartbeat` message is regularly sent, and the vehicle will automatically E-stop if the message is not received for an extended period of time.
 
->**Note:** it is important that you run `shoreside.launch.py` AFTER you run `vehicle.launch.py` for the serial communication to work as intended.
+>It is important that you run `shoreside.launch.py` AFTER you run `vehicle.launch.py` for the serial communication to work as intended.
 
 Now you should be able to control the boat using the keyboard!
 

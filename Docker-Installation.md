@@ -37,7 +37,9 @@ git checkout main
 
 Once the image is pulled you can start it by running the following in your `arcturus_docker` directory:
 
-    docker compose up
+```
+docker compose up
+```
 
 Follow the instructions in the command prompt to connect via either a terminal or your browser.
 If you're using the browser interface, click "Connect" then right click anywhere on the black background to launch a terminal.
@@ -52,7 +54,9 @@ To use graphical programs, navigate to the link printed when starting up the con
 
 To stop the image, run:
 
-    docker compose down
+```
+docker compose down
+```
 
 If you try to rerun `docker compose up` without first running `docker compose down` the image may not launch properly.
 
