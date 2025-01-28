@@ -54,4 +54,4 @@ Open up RViz with the fixed frame set to `velodyne`:
 ros2 run rviz2 rviz2 -f velodyne
 ```
 
-Finally add the PointCloud2 topic with topic name `velodyne_points` to visualize the LiDAR point cloud!
+Finally add the PointCloud2 topic with topic name `velodyne_points` to visualize the LiDAR point cloud and `scan` to visualize the laserscan!
