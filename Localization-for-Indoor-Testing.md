@@ -48,8 +48,10 @@ where `<map_name>` is the name of the saved map. The maps are saved into the `al
 Run AMCL using
 
 ```
-ros2 launch all_seaing_bringup amcl.launch.py
+ros2 launch all_seaing_bringup amcl.launch.py location:=<location_name>
 ```
+
+>`<location_name>` is chosen from `all_seaing_bringup/map` (it is `conference` by default for use at the conference room). For permanent indoor locations, you should also add its information in `all_seaing_bringup/config/localization/locations.yaml`.
 
 This will run two nodes: the `map_server` to publish the saved map and `amcl` to run the AMCL algorithm using the laserscan and occupancy grid. Both of these nodes are [managed nodes](https://docs.ros.org/en/ros2_packages/humble/api/lifecycle/), so they must be manually activated (this is so that they can be activated and deactivated in the correct order).
 
