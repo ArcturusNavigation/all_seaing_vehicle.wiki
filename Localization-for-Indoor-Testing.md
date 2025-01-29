@@ -16,7 +16,8 @@ ros2 launch all_seaing_driver zed2i.launch.py
 sudo apt install \
 ros-humble-cartographer \
 ros-humble-nav2-amcl \
-ros-humble-nav2-map-server
+ros-humble-nav2-map-server \
+ros-humble-nav2-lifecycle-manager
 ```
 
 ## Generating a 2D occupancy grid using Cartographer 
@@ -45,7 +46,9 @@ where `<map_name>` is the name of the saved map. The maps are saved into the `al
 
 ## Using the generated map for AMCL
 
-Run AMCL using
+First, open `rviz2` and add the `map` topic and the `TF` display type.
+
+Then, run AMCL using
 
 ```
 ros2 launch all_seaing_bringup amcl.launch.py location:=<location_name>
@@ -53,24 +56,18 @@ ros2 launch all_seaing_bringup amcl.launch.py location:=<location_name>
 
 >`<location_name>` is chosen from `all_seaing_bringup/map` (it is `conference` by default for use at the conference room). For permanent indoor locations, you should also add its information in `all_seaing_bringup/config/localization/locations.yaml`.
 
-This will run two nodes: the `map_server` to publish the saved map and `amcl` to run the AMCL algorithm using the laserscan and occupancy grid. Both of these nodes are [managed nodes](https://docs.ros.org/en/ros2_packages/humble/api/lifecycle/), so they must be manually activated (this is so that they can be activated and deactivated in the correct order).
-
-First, open `rviz2` and add the `map` topic and the `TF` display type.
-
-Then, configure and activate the `map_server`:
-
-```
-ros2 lifecycle set /map_server configure
-ros2 lifecycle set /map_server activate
-```
-
-You should now see the map on RViz.
-
-Finally, configure and activate `amcl`:
+This will run two nodes: the `map_server` to publish the saved map and `amcl` to run the AMCL algorithm using the laserscan and occupancy grid. Both of these nodes are [managed nodes](https://docs.ros.org/en/ros2_packages/humble/api/lifecycle/), so they must be activated via lifecycle commands (this is so that they can be activated and deactivated in the correct order). The `map_server` is automatically activated using the `nav2-lifecycle-manager`, but `amcl` must be configured and activated manually:
 
 ```
 ros2 lifecycle set /amcl configure
 ros2 lifecycle set /amcl activate
+```
+
+You can also reactivate the `map_server` (e.g. if you ran RViz after the map server so the map doesn't show up):
+
+```
+ros2 lifecycle set /map_server deactivate
+ros2 lifecycle set /map_server activate
 ```
 
 On RViz, drag the "2D Pose Estimate" arrow on the estimated initial pose on the map. As the robot moves, you should see the `map->odom` TF being updated to correct the robot odometry!

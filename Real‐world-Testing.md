@@ -94,13 +94,19 @@ Again, if you see `Permission Denied` errors, run
 sudo chmod 666 /dev/ttyACM* /dev/ttyUSB*
 ```
 
-This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. 
-
-On the shoreside computer, run the following command.
+This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. You can also increase the mavros publishing rate using 
 
 ```
-ros2 launch all_seaing_bringup shoreside.launch.py
+ros2 run mavros mav sys rate --all 10
 ```
+
+where `10` is the rate (Hz) of publishing. On the shoreside computer, run the following command.
+
+```
+ros2 launch all_seaing_bringup shoreside.launch.py use_lora:=false
+```
+
+>Change `use_lora:=false` to `use_lora:=true` if using the LoRa controllers.
 
 This should open up RViz and a keyboard popup window. The controls should match the simulation. Additionally, a `/heartbeat` message is regularly sent, and the vehicle will automatically E-stop if the message is not received for an extended period of time.
 
