@@ -86,7 +86,7 @@ Subscribed topics:
 * `lidar_topic`: a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the points obtained from the LiDAR and then filtered by `point_cloud_filter.cpp`
 * `bounding_boxes`: a [all_seaing_interfaces/msg/LabeledBoundingBox2DArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledBoundingBox2DArray.msg) message containing the bounding boxes detected by the YOLOv8 or the color segmentation node
 
-Published Topics:
+Published topics:
 * `labeled_object_point_clouds`: a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message, which is an array of [all_seaing_interfaces/msg/LabeledObjectPointCloud](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloud.msg) objects, containing the label of the detected object and the 3D points that are inside its bounding box when projected onto the image
 * `object_point_clouds_viz`: a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the 3D points in the (projected) bounding box of each object, split in one channel for each object, for visualization in RViZ
 * `refined_object_point_clouds_segments`: a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the labels of the detected objects and the matched cluster and image segment that best represents each object
@@ -101,3 +101,20 @@ Parameters:
 * `obstacle_size_min`: the minimum number of points a detected cluster should have, defaults to 20
 * `obstacle_size_max`: the maximum number of points a detected cluster should have, defaults to 100000
 * `clustering_distance`: the maximum distance a point that's added to a cluster should have from at least one point already in it, defaults to 0.75
+
+### object_tracking_map
+Publishes untracked (but color labeled) obstacle detections and tracked (using euclidean distance object tracking, similar to the one in `obstacle_detector`, with the global positions of the centroids of the published object point clouds from `bbox_project_pcloud`, taking the detected colors into account) & labeled obstacle maps. It checks for obstacles that have been missing while on the FoV of the robot (by projecting the centroid to the camera plane and adding the time from the previous instance where it was also in the FoV if it was not detected at that time as well) and removing them, but not removing obstacles that the robot just doesn't see because it's faced the other way, hopefully improving consistency. This way it integrates the updated obstacle detection algorithm implemented in `bbox_project_pcloud` with the, used by other nodes, ObstacleMap interface.
+
+Subscribed topics:
+* `refined_object_point_clouds_segments` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the refined obstacle detections (published by `bbox_project_pcloud`, see above)
+* `/odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's position.
+* `camera_info_topic`: a [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/foxy/api/sensor_msgs/msg/CameraInfo.html) message providing camera information necessary to convert the centroid of the tracked, but not detected in some instance, obstacles and check if they are missing while they should be there
+
+Published topics:
+* `obstacle_map/refined_untracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the refined and labeled but untracked obstacles, converted from the [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) format in which they are published from the `bbox_project_pcloud` node, integrating it with the format used by the other nodes
+* `obstacle_map/refined_tracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
+
+Parameters:
+* `global_frame_id`: the id of the global frame (used to compute the global positions of the obstacles), defaults to `odom`
+* `obstacle_seg_thresh`: the distance threshold to match (or, accordingly, treat as newly found) an obstacle in the tracking algorithm, defaults to 1.0
+* `obstacle_drop_thresh`: the time threshold (in seconds) to remove a tracked obstacle if it has not been detected, while in the FoV of the robot camera, for a time greater than that, defaults to 1.0
