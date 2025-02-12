@@ -8,6 +8,8 @@ The general setup for running the gps is to connect the base station to the GPS 
 
 You should now have centimeter level accurate position and degree level accurate heading (position in one of the raw GPS topics from mavros, change this text to the actual topic name) (heading in another topic, it is in units of degrees * 1000 or something like that, also add topic name and more accurate description of units here).
 
+Contacting Ardusimple support via email worked well for me, I would recommend doing so.
+
 Note: The heading info will output a large value like 6.3ish million or something like that if the two antenna are not close to being parallel to the earth, so if the boat is rocking you cannot expect to always have the heading info.
 
 Note: The quality of the GPS signal is best when there is nothing above the antennas, especially not any EM noise. So having the antennas high up, above the electronics is best, though not necessary.  
