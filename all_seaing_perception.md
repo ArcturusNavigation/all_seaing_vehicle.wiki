@@ -118,3 +118,11 @@ Parameters:
 * `global_frame_id`: the id of the global frame (used to compute the global positions of the obstacles), defaults to `odom`
 * `obstacle_seg_thresh`: the distance threshold to match (or, accordingly, treat as newly found) an obstacle in the tracking algorithm, defaults to 1.0
 * `obstacle_drop_thresh`: the time threshold (in seconds) to remove a tracked obstacle if it has not been detected, while in the FoV of the robot camera, for a time greater than that, defaults to 1.0
+* `track_robot`: toggle `true` if we want to do SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to `false`
+(SLAM-specific)
+* `range_uncertainty`: the noise variable used to depict the uncertainty in the detected distances to the buoys, defaults to 1.0
+* `bearing_uncertainty`: the noise of the detected angles of the buoys relative to the camera, defaults to 1.0
+* `motion_xy_noise`: the noise of the robot's GPS-detected location, defaults to 1.0
+* `motion_theta_noise`: the noise of the robot's IMU-detected angle, defaults to 1.0
+* `new_object_slam_threshold`: if a robot's distance to all tracked (predicted) obstacles over the uncertainty of that prediction is larger than that threshold then it's tracked as a new obstacle, defaults to 1.0
+* `init_new_cov`: the uncertainty that a new obstacle prediction should have when initialized, defaults to 10.0
