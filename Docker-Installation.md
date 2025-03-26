@@ -1,6 +1,6 @@
 
-| Back: [[Installation]] |
-| ---------------------- |
+| Top: [[Installation]] |
+| --------------------- |
 
 ## Installation
 

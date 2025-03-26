@@ -1,3 +1,7 @@
+
+| Back: [[Documentation]] |
+| ----------------------- |
+
 ## Nodes
 ## waypoint_finder.py
 Finds the sequence of buoy pairs (red left, green right) that the robot should follow based on the obstacles that it has seen until now (obtained from the obstacle map), and an area that's characterized by their midpoint and a radius that takes into account a safety margin; the robot should pass through that area and simultaneously avoid buoys (the node doesn't do obstacle avoidance).

@@ -1,3 +1,6 @@
+| Back: [[Tutorials]] |
+| ------------------- |
+
 ## Connecting the shoreside and onboard computers
 
 ### WiFi connection

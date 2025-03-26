@@ -1,3 +1,7 @@
+
+| Back: [[Home]] |
+| -------------- |
+
 ## [Setting Up Your GitHub SSH Keys](Setting-Up-Your-GitHub-SSH-Keys)
 ## [Native Installation](Native-Installation) or [Docker Installation](Docker-Installation)
 

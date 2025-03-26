@@ -1,3 +1,6 @@
+| Back: [[Tutorials]] |
+| ------------------- |
+
 ## Connecting the LiDAR
 
 When using the Velodyne LiDAR, power the interface box using 12V (make sure it's 12V by checking the back of the power brick!) and connect the interface box directly to the Jetson using an Ethernet cable. Once power is provided, you should be able to notice that the LiDAR is spinning visibly (if using HDL-32E) or audibly (if using VLP-16 or SICK multiScan).

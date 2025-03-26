@@ -1,3 +1,6 @@
+| Back: [[Documentation]] |
+| ----------------------- |
+
 ## Plugins
 
 ### obstacle_map_display

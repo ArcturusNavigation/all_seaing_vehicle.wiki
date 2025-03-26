@@ -1,6 +1,10 @@
-## General Information
+
+| Back: [[Home]] |
+| -------------- |
+
+## Detailed Information
+- [ArduSimple RTK GPS System](ArduSimple-RTK-GPS-System)
 - [X-Drive Controller](X%E2%80%90Drive-Controller)
-- [[GPS info]]
 
 ## Packages
 - [[all_seaing_autonomy]]

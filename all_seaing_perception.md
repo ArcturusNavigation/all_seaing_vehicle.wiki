@@ -1,3 +1,6 @@
+| Back: [[Documentation]] |
+| ----------------------- |
+
 ## Nodes
 
 ### color_segmentation.py

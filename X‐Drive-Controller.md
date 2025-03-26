@@ -1,3 +1,7 @@
+
+| Back: [[Documentation]] |
+| ----------------------- |
+
 ## Robot Dynamics Model
 
 ![boat model diagram](./assets/xdrive.jpg)
