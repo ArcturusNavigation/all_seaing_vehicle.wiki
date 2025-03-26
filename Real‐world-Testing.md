@@ -97,7 +97,7 @@ sudo chmod 666 /dev/ttyACM* /dev/ttyUSB*
 This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. You can also increase the mavros publishing rate using 
 
 ```
-ros2 run mavros mav sys rate --all 10
+ros2 run mavros mav sys rate --all 30
 ```
 
 where `10` is the rate (Hz) of publishing. On the shoreside computer, run the following command.
@@ -143,6 +143,7 @@ ros2 bag play -l <name_of_bagfile>
 ```
 
 Before ejecting, make sure the sync to the USB drive in complete. You can see the progress using this command:
+
 ```
 watch -d grep -e Dirty: -e Writeback: /proc/meminfo
 ```
@@ -152,3 +153,7 @@ Once you are done with the drive, don't forget to eject:
 ```
 sudo eject /media/$USER/usb-drive
 ```
+
+## Modifying the launch file
+
+The process is the same as modifying the launch file for `sim.launch.py`, except certain additional nodes, such as sensor drivers, are launched, and different remappings/parameters may be used. Refer to [Modifying the simulation script](Simulation-Testing#Modifying-the-simulation-script) for more details.

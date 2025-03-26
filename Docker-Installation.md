@@ -1,3 +1,7 @@
+
+| Back: [[Installation]] |
+| ---------------------- |
+
 ## Installation
 
 First install `git` and Docker according to your OS:

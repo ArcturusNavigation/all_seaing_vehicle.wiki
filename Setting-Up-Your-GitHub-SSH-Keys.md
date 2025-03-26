@@ -1,3 +1,7 @@
+
+| Back: [[Installation]] |
+| ---------------------- |
+
 We use SSH to connect to GitHub. Please ask one of the Autonomy Team Leads if you do not have access to the all_seaing_vehicle repository.
 
 If you are on Windows and the commands do not work, follow [this tutorial](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).

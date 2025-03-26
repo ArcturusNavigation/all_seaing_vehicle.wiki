@@ -1,3 +1,7 @@
+
+| Back: [[Installation]] |
+| ---------------------- |
+
 ## Recommended file structure
 
 ```

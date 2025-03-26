@@ -1,3 +1,7 @@
+
+| Back: [[Installation]] |
+| ---------------------- |
+
 It is recommended that you use [VS Code](https://code.visualstudio.com/) for your IDE.
 
 ## Recommended extensions
