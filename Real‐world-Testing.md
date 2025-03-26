@@ -1,9 +1,12 @@
+
 | Back: [[Tutorials]] |
 | ------------------- |
 
 ## Connecting the shoreside and onboard computers
 
-### WiFi connection
+There are a couple of options for communicating to the Jetson from your computer (or if you don't have a Linux computer, use the dual-booted Toughbook machines in the lab). The first is via WiFi only, which is the simplest, but may run into range issues and disconnect. Connection via WiFi is often sufficient for indoor tests. The second is SSH via WiFi and manual control/E-stop via the EE team's custom-made communication module. This has a greater range for manual control and E-stop, and is recommended for outdoor tests and any full-system integration tests. The third is SSH via WiFi and manual control/E-stop via the commercial Long Range Radio (LoRa). This can be used as a backup option for when the custom system is not available.
+
+### Establishing WiFi connection
 
 The main communication between the onboard and shoreside computers happen via WiFi. Thus, we need to plug in the Arcturus router and connect both computers to the same network.
 
@@ -15,7 +18,11 @@ You can take note of your IP address using the `ip addr` command. You should now
 ssh arcturus@<IP_ADDRESS>
 ```
 
->If you connected the onboard computer to the `MIT SECURE` network, it may remember that and automatically connect to `MIT SECURE` instead of the desired `arcturus` network. Before tests, it may be beneficial to forget the `MIT SECURE` WiFi network on the onboard computer (or you can bring a portable display, keyboard, and mouse and manually connect to the `arcturus` network).
+>Make sure the Jetson doesn't automatically connect to any WiFi endpoints other than `arcturus`. This way, the Jetson only connects to the correct WiFi endpoint during tests. If you notice that you cannot `ssh` into the machine, connect a portable display, keyboard, and mouse and make sure that the Jetson is connected to the correct network.
+
+### Custom-made LoRa connection
+
+As of today (03/25/2025), the custom-made controller does not function unless the boat was turned on **with the E-stop button pressed**. To confirm connection has been established once the boat is turned on, run `ESTOP_test.py` found in the [all_sEEing](https://github.com/ArcturusNavigation/all_sEEing/blob/main/Jetson/Examples/ESTOP_test.py) repo and ensure that it outputs expected results.
 
 ### Commercial Long Range Radio (LoRa) connection
 
@@ -26,22 +33,26 @@ We can use a pair of commercial [SiK Telemetry Radio](https://holybro.com/produc
 Connect the radios via USB to both the shoreside and onboard computers. On the onboard computer, run
 
 ```
+sudo chmod 666 /dev/ttyUSB*
+```
+
+to grant read/write permissions to the serial port.
+
+To test the communication, on the onboard computer, also run
+
+```
 ros2 run all_seaing_driver rover_lora_controller.py
 ```
 
-On the shoreside computer, run
+And on the shoreside computer, run
 
 ```
 ros2 run all_seaing_driver onshore_lora_controller.py
 ```
 
-Now the two computers are able to communicate via UART (a serial communication protocol)!
+Now the two computers are able to communicate via UART (a serial communication protocol)! Pressing the WASDQE keys, you should see the `control_options` topic being published on the onboard computer if you run `ros2 topic echo control_options`.
 
 >It is important that you run `rover_lora_controller.py` before `onshore_lora_controller.py` for the serial communication to work as intended.
-
-### Custom-made LoRa connection
-
-coming soon...
 
 ## Sending PWM thruster commands via MAVROS
 
@@ -85,38 +96,43 @@ ssh arcturus@<IP_ADDRESS>
 
 Replace `<IP_ADDRESS>` with the IP address of the onboard computer (at the time of writing this, it is `192.168.1.2`). You can check the IP address using the `ip addr` command.
 
-On the onboard computer, run:
-
-```
-ros2 launch all_seaing_bringup vehicle.launch.py
-```
-
-Again, if you see `Permission Denied` errors, run
+Again, to grant read/write permissions on the onboard computer, run:
 
 ```
 sudo chmod 666 /dev/ttyACM* /dev/ttyUSB*
 ```
 
-This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. You can also increase the mavros publishing rate using 
+If you see `permission denied` errors, it is likely you forgot to run the command above. Then, run 
+
+```
+ros2 launch all_seaing_bringup vehicle.launch.py location:=boathouse comms:=wifi
+```
+
+This will bring up all the sensor drivers and necessary all_seaing_vehicle ROS nodes. The acceptable list of the `location` launch argument is found [here](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_bringup/config/localization/locations.yaml). This YAML contains the origin GPS coordinates and whether the location is indoors or outdoors. For `comms`, if using only WiFi, use `wifi`, if using the custom controller, use `custom`, and if using the commercial LoRa, use `lora`.
+
+You can also increase the MAVROS publishing rate using 
 
 ```
 ros2 run mavros mav sys rate --all 30
 ```
 
-where `10` is the rate (Hz) of publishing. On the shoreside computer, run the following command.
+where `30` is the rate (Hz) of publishing.
+
+Finally, on the shoreside computer, run the following command.
 
 ```
-ros2 launch all_seaing_bringup shoreside.launch.py use_lora:=false
+ros2 launch all_seaing_bringup shoreside.launch.py comms:=wifi
 ```
 
->Change `use_lora:=false` to `use_lora:=true` if using the LoRa controllers.
+Again, change `comms` can take values `wifi`, `custom`, or `lora` depending on usage.
 
-This should open up RViz and a keyboard popup window. The controls should match the simulation. Additionally, a `/heartbeat` message is regularly sent, and the vehicle will automatically E-stop if the message is not received for an extended period of time.
+For `comms:=wifi` and `comms:=lora`, this should open up a keyboard popup window. The controls should match the simulation. For `comms:=custom`, the joystick on the custom board serves as the controller.
+
+Additionally, a `/heartbeat` message is regularly sent, and the vehicle will automatically E-stop if the message is not received for an extended period of time.
 
 >It is important that you run `shoreside.launch.py` AFTER you run `vehicle.launch.py` for the serial communication to work as intended.
 
-Now you should be able to control the boat using the keyboard!
-
+You should now be able to control the boat (make sure you're un-estopped)!
 ## Recording data
 
 Since rosbags can take a lot of storage space, we record data using a flash drive or an external hard drive. To perform this headless (no GUI), first, check the device name using `lsblk`. Find the new device name that pops up after plugging in an external drive (typically `sda` but can vary).
