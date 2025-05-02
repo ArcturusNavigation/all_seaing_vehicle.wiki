@@ -98,6 +98,9 @@ Subscribed topics:
 Published topics:
 - `image/overlaid`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the given camera image with the projected LiDAR points.
 
+Parameters:
+* `is_sim`: whether it's being run in simulation, defaults to False
+
 ### bbox_project_pcloud
 Projects the bounding boxes onto the point cloud (actually does the opposite, projects the point cloud points onto the image and checking if they are within a bounding box) and selecting the points that are in the bounding box of each object, creating a set of point clouds matched to detected objects from the camera. Then, it clusters (based on color difference and euclidean distance) the points that are in each object's point cloud, and performs color segmentation on the image depending on the color that YOLOv8/color segmentation algorithm detected, creating multiple clusters and contours, between which it then takes the optimal pair based on an optimality metric that takes into account the similarity to the color detected by YOLOv8, the distance between the cluster points when projected onto the image and the color segment points, and the size of the cluster and the color segments, thus selecting the cluster and color segment that best correspond to the object detected.
 
