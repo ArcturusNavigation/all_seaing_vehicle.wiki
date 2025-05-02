@@ -17,6 +17,29 @@ Parameters:
 - `color_ranges_file`: a string parameter, defaults to ''. The file path to the config file that contains HSV min/max values for each color.
 - `color_label_mappings_file`: a string parameter, defaults to ''. The file path to the config file that contains the mapping between color and buoy object label.
 
+### yolov8_node.py
+Runs the YOLOv8 model (the one trained on buoys or the one trained on banner shapes), and, given the image from the camera which it subscribes to, publishes the bounding boxes and the respective labels, corresponding to detected objects.
+
+Subscribed topics:
+- `image` (should be remapped to the actual image topic): a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image to perform object detection on.
+
+Published topics:
+- `/bounding_boxes`: an [all_seaing_interfaces/LabeledBoundingBox2DArray] message containing the bounding boxes of each of the objects detected, with their respective labels.
+- `annotated_image` (should be remapped to an unique topic if running multiple YOLO instances): a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image overlayed with the detection bounding boxes, colored appropriately, and their respective labels (useful for debugging)
+
+Parameters:
+- `model`: the name of the trained YOLOv8 model to use (currently "roboboat_2025" or "roboboat_shape_2025")
+- `label_config`: the name of the .yaml configuration file (in `all_seaing_bringup/config/perception`) to use for the color-label mappings
+- `conf`: the confidence threshold which a detection needs to meet to be published
+- `use_color_names`: a flag that enables converting the published label names to be just the respective color instead of using the whole label
+
+### Color-Label Mapping YAML Files
+* `buoy_label_mappings`: each possible detected buoy YOLO label (from the buoy-trained YOLO model), mapped to the respective number
+* `shape_label_mappings`: each possible detected shape YOLO label (from the shape-trained YOLO model), mapped to the respective number
+* `color_label_mappings`: used by the color segmentation nodes, mapping each color to a number (not consistent with the YOLO model)
+* `color_buoy_label_mappings`: used by `bbox_project_pcloud` in simulation to be consistent with the color segmentation nodes, same as `color_label_mappings` without orange and white but with a "misc" label
+* `inc_color_buoy_label_mappings`: used by `bbox_project_pcloud` in real life, mapping each possible buoy label to a single color, for color segmentation inside the bounding boxes
+
 ### obstacle_bbox_overlay
 Overlays obstacles in the obstacle map and bounding boxes from obstacle detection. The overlay allows labeling of the obstacles, and a new map is published with the labeled obstacles.
 
@@ -104,28 +127,76 @@ Parameters:
 * `obstacle_size_min`: the minimum number of points a detected cluster should have, defaults to 20
 * `obstacle_size_max`: the maximum number of points a detected cluster should have, defaults to 100000
 * `clustering_distance`: the maximum distance a point that's added to a cluster should have from at least one point already in it, defaults to 0.75
+* `is_sim`: whether we are running it on the sim or not, defaults to False
+* `label_list`: whether the yaml file contains a list or labels for each color name or if it's a one-to-one mapping, defaults to True
+* `only_project`: whether to skip the color segmentation & contour matching part and just publish the points in the point cloud that are inside the respective detection bounding boxes, suitable for detecting the points in dock banners or other shapes without a set color & shape, defaults to False
 
 ### object_tracking_map
-Publishes untracked (but color-labeled) obstacle detections and tracked & labeled obstacle maps. It updates the buoys' predicted positions using an Extended Kalman Filter, keeping the mean and covariance matrix for each buoy (toggleable between tracking them independently or performing SLAM to also keep track of the robot pose uncertainty and the covariances between all the buoys and the robot pose predictions) and performing Bayesian Inference using the 'bbox_project_pcloud' detections (and robot GPS position, accordingly) as observations. It performs maximum-likelihood (ML) matching, between obstacles with the same label, while if the distance of the detection from the mean of the prediction, divided by the standard deviation of the prediction, exceeds a certain threshold, it is considered a new object. It checks for obstacles that have been missing while on the FoV of the robot (by projecting the centroid to the camera plane and adding the time from the previous instance where it was also in the FoV if it was not detected at that time as well) and removing them, but not removing obstacles that the robot just doesn't see because it's faced the other way, hopefully improving consistency. This way it also integrates the updated obstacle detection algorithm implemented in `bbox_project_pcloud` with the, used by other nodes, ObstacleMap interface.
+Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map. Can be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, and not publish a new global map frame and the respective odometry messages.
 
 Subscribed topics:
 * `refined_object_point_clouds_segments` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the refined obstacle detections (published by `bbox_project_pcloud`, see above)
 * `/odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's position.
-* `camera_info_topic`: a [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/foxy/api/sensor_msgs/msg/CameraInfo.html) message providing camera information necessary to convert the centroid of the tracked, but not detected in some instance, obstacles and check if they are missing while they should be there
+* `camera_info_topic`: a [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/foxy/api/sensor_msgs/msg/CameraInfo.html) message providing camera information necessary to convert the centroid of the tracked, but not detected in some instances, obstacles and check if they are missing while they should be there
 
 Published topics:
 * `obstacle_map/refined_untracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the refined and labeled but untracked obstacles, converted from the [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) format in which they are published from the `bbox_project_pcloud` node, integrating it with the format used by the other nodes
 * `obstacle_map/refined_tracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
+* `obstacle_map/map_cov_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message containing the visualization of the object & robot pose means and covariances as computed by SLAM, as well as the predicted trajectory of the robot.
+* `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
 
-Parameters:
-* `global_frame_id`: the id of the global frame (used to compute the global positions of the obstacles), defaults to `odom`
-* `obstacle_seg_thresh`: the distance threshold to match (or, accordingly, treat as newly found) an obstacle in the tracking algorithm, defaults to 1.0
-* `obstacle_drop_thresh`: the time threshold (in seconds) to remove a tracked obstacle if it has not been detected, while in the FoV of the robot camera, for a time greater than that, defaults to 1.0
-* `track_robot`: toggle `true` if we want to do SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to `false`
-(SLAM-specific)
-* `range_uncertainty`: the noise variable used to depict the uncertainty in the detected distances to the buoys, defaults to 1.0
-* `bearing_uncertainty`: the noise of the detected angles of the buoys relative to the camera, defaults to 1.0
-* `motion_xy_noise`: the noise of the robot's GPS-detected location, defaults to 1.0
-* `motion_theta_noise`: the noise of the robot's IMU-detected angle, defaults to 1.0
-* `new_object_slam_threshold`: if a robot's distance to all tracked (predicted) obstacles over the uncertainty of that prediction is larger than that threshold then it's tracked as a new obstacle, defaults to 1.0
-* `init_new_cov`: the uncertainty that a new obstacle prediction should have when initialized, defaults to 10.0
+### object_tracking_map_pf
+Implements Particle Filter-based Simultaneous Localization And Mapping (FastSLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map.
+
+Subscribed topics:
+* `refined_object_point_clouds_segments` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the refined obstacle detections (published by `bbox_project_pcloud`, see above)
+* `/odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's position.
+* `camera_info_topic`: a [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/foxy/api/sensor_msgs/msg/CameraInfo.html) message providing camera information necessary to convert the centroid of the tracked, but not detected in some instances, obstacles and check if they are missing while they should be there
+
+Published topics:
+* `obstacle_map/refined_untracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the refined and labeled but untracked obstacles, converted from the [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) format in which they are published from the `bbox_project_pcloud` node, integrating it with the format used by the other nodes
+* `obstacle_map/refined_tracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
+* `obstacle_map/map_cov_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message containing the visualization of the object & robot pose means and covariances as computed by SLAM, as well as the predicted trajectory of the robot.
+* `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
+
+### SLAM Parameters
+
+Common:
+* `global_frame_id`: the id of the global frame (used to compute the global positions of the obstacles)
+* `slam_frame_id`: the id of the global frame published by the nodes based on the SLAM predictions of the robot pose
+* `obstacle_drop_thresh`: the time threshold (in seconds) to remove a tracked obstacle if it has not been detected, while in the FoV of the robot camera, for a time greater than that
+* `normalize_drop_thresh`: whether the obstacle drop time threshold should be proportional to its distance
+* `normalize_drop_dist`: (if normalizing) the distance in which the obstacle drop time threshold will be the one set, defaults to 1.0
+* `odom_refresh_rate`: the rate (Hz) at which we want to lookup the `map`->`base_link` transformation giving the GPS (& fused IMU possibly) predicted robot location, used for the SLAM prediction if accurate & non-laggy enough
+* `range_uncertainty`: the noise variable used to depict the uncertainty in the detected distances to the buoys
+* `bearing_uncertainty`: the noise of the detected angles of the buoys relative to the camera
+* `new_object_slam_threshold`: if a robot's distance to all tracked (predicted) obstacles over the uncertainty of that prediction is larger than that threshold (actually the Mahalanobis distance), then it's tracked as a new obstacle
+* `init_new_cov`: the uncertainty that a new obstacle prediction should have when initialized
+* `include_odom_theta`: whether to include the odometry message orientation in the prediction, because it is computed using the Pixhawk compass and is generally accurate, defaults to True
+* `rotate_odom`: for when the Pixhawk is rotated with respect to `base_link`, whether to rotate the odom message velocities accordingly, defaults to False
+* `init_xy_noise`: the initial robot x,y coordinates' noise
+* `init_theta_noise`: the initial robot orientation noise
+* `init_new_cov`: the initial x,y variance of a newly detected buoy's predicted position
+* `update_gps_xy_uncertainty`: the uncertainty used when updating the position prediction based on the GPS measurements (update step)
+* `update_odom_theta_uncertainty`: the uncertainty used when updating the orientation prediction based on the IMU compass measurements (update step)
+* `check_fov`: whether to drop obstacles based on the time during which they are not detected while in the predicted FoV of the robot, or in general, without checking the FoV, defaults to True
+* `imu_predict`: whether to predict the IMU data to predict the robot's position over time (if False then it uses GPS predictions), defaults to True
+* `gps_update`: if predicting using IMU, then whether to use the GPS measurements to update those predictions, along with the sensor data, defaults to True
+* `direct_tf`: whether to publish the `slam_map`->`base_link` transform, making it independent of whether (and when) the `map`->`base_link` transform is being published (thus making it faster regardless of the GPS speed), or instead publish the correction `slam_map`->`map`, defaults to True
+* `is_sim`: whether it is being run in simulation or not
+
+EKF:
+* `track_robot`: whether we want to do SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to True
+* `motion_gps_xy_noise`: the noise of the robot's GPS-detected location (prediction step)
+* `motion_imu_xy_noise`: the noise of the robot's IMU-predicted resulting pose (prediction step) 
+* `motion_gps_theta_noise` & `motion_imu_theta_noise`: the noise of the robot's IMU-detected orientation (updated using the transform and the odom message accordingly) (prediction step)
+
+FastSLAM:
+* `num_particles`: the number of particles to be used in the filter
+* `motion_gps_vxy_noise_coeff`: the coefficient of noise for the robot's GPS-based (computed using current and measured position) linear velocity (prediction step)
+* `motion_imu_vxy_noise_coeff`: the coefficient of noise for the robot's IMU-based linear velocity (prediction step)
+* `motion_gps_omega_noise_coeff` & `motion_imu_omega_noise_coeff`: the coefficient of noise for the robot's IMU-based (computed using current and measured orientation) angular velocity (prediction step)
+* `motion_gps_theta_noise_coeff` & `motion_imu_theta_noise_coeff`: the coefficient of noise for the robot's IMU-based orientation (prediction step)
+* `new_object_slam_coeff`: the coefficient multiplied with the minimum probability of a detected obstacle to be in the Mahalanobis distance threshold of any tracked obstacle, giving an approximation of the probability that it is newly found
+* `use_const_new_obj_prob`: whether to use a constant probability for when a detection is not related to any tracked obstacle, defaults to True
+* `new_object_slam_prob`: if the previous toggle is True, what the probability should be
