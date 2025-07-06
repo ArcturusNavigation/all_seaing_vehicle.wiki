@@ -26,6 +26,14 @@ colcon build --symlink-install --packages-select <packages_to_select>
 
 A good rule of thumb is to rebuild a package if you added a new file or modified a C++ file. But when in doubt, `colcon build`!
 
+If you run out of memory when building a specific package, try reducing the memory usage with the following `--executor sequential` flag:
+
+```
+colcon build --symlink-install --packages-select <packages_to_select> --executor sequential
+```
+
+This flag tells CMake to run the build process sequentially instead of in parallel with multiple processes, thus reducing the total memory usage but increasing the overall runtime.
+
 ## Sourcing the setup file
 
 To use a ROS package, you have to source the setup file of the workspace the package is in. First, to have access to ROS 2 commands, you need to run this command on **every new shell**:
