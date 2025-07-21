@@ -33,4 +33,6 @@ We can also see the rover's position if we connect to the XBee+Power microUSB po
 
 ## GPS Resources
 
-A guide on how to configure the UBlox ZED F9P (the chip that the Ardusimple RTK2B GPS has) for various use cases (including the respective configuration files) is this: [UBlox ZED F9P Configuration](https://www.ardusimple.com/how-to-configure-ublox-zed-f9p/), while a simpleRTK2B user guide is provided here: [simpleRTK2B User Guide](https://www.ardusimple.com/user-guide-simplertk2b-budget/). The ZED F9P datasheet is this: [ZED F9P Datasheet](https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf).
+A guide on how to configure the UBlox ZED F9P (the chip that the Ardusimple RTK2B GPS has) for various use cases (including the respective configuration files) is this: [UBlox ZED F9P Configuration](https://www.ardusimple.com/how-to-configure-ublox-zed-f9p/), while a simpleRTK2B user guide is provided here: [simpleRTK2B User Guide](https://www.ardusimple.com/user-guide-simplertk2b-budget/). The ZED F9P datasheet is this: [ZED F9P Datasheet](https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf). Some more interesting resources are these ones: [RTK Base & Rover](https://skyhorsetech.com/recent-projects/how-to-build-an-rtk-base-and-rover/), [Sparkfun Rover Base RTK](https://learn.sparkfun.com/tutorials/setting-up-a-rover-base-rtk-system).
+
+# Pixhawk Setup
