@@ -3,7 +3,7 @@
 | -------------- |
 
 ## Detailed Information
-- [ArduSimple RTK GPS System](ArduSimple-RTK-GPS-System)
+- [Localization](Localization)
 - [X-Drive Controller](X%E2%80%90Drive-Controller)
 
 ## Packages
