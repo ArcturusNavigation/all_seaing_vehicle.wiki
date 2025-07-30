@@ -5,7 +5,7 @@
 ## Launch Files
 
 ### shoreside.launch.py
-Launches RViz and the onshore node to be launch on the shore side computer.
+Launches RViz and the onshore node to be launched on the shore-side computer.
 
 Launch arguments:
 - `launch_rviz`: if true, launches RViz.
@@ -17,10 +17,13 @@ Launch arguments:
 - `launch_rviz`: if true, launches RViz.
 
 ### vehicle.launch.py
-Launches a suite of ROS nodes to run on the boat. (Should be launched after `shoreside.launch.py` is launched on the shore side computer -> that's deprecated, we are using the custom EStop now, so no need for that). It is advisable to disable the nodes other than the fundamental subsystems (mavros, central hub, cameras, LiDAR, detections, etc.) which take a long time to launch, to be able to restart the tasks and functionalities that are quickly iterated during tests (and competition) without taking a long time, and possibly leaving ghost nodes that mess up the whole system.
+Launches a suite of ROS nodes to run on the boat. It is advisable to disable the nodes other than the fundamental subsystems (mavros, central hub, cameras, LiDAR, detections, etc.) which take a long time to launch, to be able to restart the tasks and functionalities that are quickly iterated during tests (and competition) without taking a long time, and possibly leaving ghost nodes that mess up the whole system.
+
+Launch arguments:
+- `comms`: "wifi", "lora", or "custom", use "custom" when we are using the custom EStop (basically all the time).
 
 ### tasks.launch.py
-Launches the ROS nodes that are related to running tasks and functionalities other than the basic ones, to be able to launch and kill them (for quick iteration) more quickly.
+Launches ROS nodes related to running tasks and functionalities other than the basic ones, to be able to launch and kill them more quickly.
 
 ### vrx_gymkhana.launch.py
 Runs the `ghymkhana` VRX task.
