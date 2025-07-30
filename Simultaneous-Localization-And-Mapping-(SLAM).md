@@ -35,7 +35,7 @@ We also use another type of sensor measurement, which is the GPS position combin
 
 In terms of odometry, we are getting a measurement of the linear velocity of the robot, in both the x and y axes of the robot's frame, and an angular velocity measurement. These are provided by the Pixawk's internal EKF, which fuses GPS data with IMU measurements, and are used as control inputs, which increase the uncertainty of the computed state (contrary to the sensor measurements and the GPS position + compass orientation measurement described below, which decrease the uncertainty of the EKF).
 
-We assume that the robot moves in a straight line in the time (assumed infinitesimal) during which those measurements are applied, as dictated by the x and y velocity components, and then rotates by the appropriate angle given its angular velocity (could also use a more complicated motion model that satisfies the constrains of constant x and y velocity in the robot's frame during its whole motion, but that doesn't matter that much given infinitesimal timesteps, maybe TODO). We also assume Gaussian, uncorrelated, noise in the robot's updated x, y coordinates, and orientation.
+We assume that the robot moves in a trajectory with constant linear and angular velocity, as dictated by the x and y velocity components, for the time during which those measurements are applied. We also assume Gaussian, uncorrelated, noise in the robot's updated x, y coordinates, and orientation.
 
 <p align="center"><img style="margin:auto" width="40%" src="https://github.com/user-attachments/assets/90b579e0-d9e9-4b17-930c-f15e17de0434" /></p>
 
