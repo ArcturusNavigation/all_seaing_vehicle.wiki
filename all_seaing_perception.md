@@ -106,6 +106,23 @@ Parameters:
 * `label_list`: whether the yaml file contains a list or labels for each color name or if it's a one-to-one mapping, defaults to True
 * `only_project`: whether to skip the color segmentation & contour matching part and just publish the points in the point cloud that are inside the respective detection bounding boxes, suitable for detecting the points in dock banners or other shapes without a set color & shape, defaults to False
 
+### multicam_detection_merge.py
+Merges the detections from the three cameras (already transformed to the `base_link` frame) into a single local map.
+
+Subscribed topics:
+* `detections/front`, `detections/back_left`, `detections/back_right`: [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) messages with the detections of the three cameras (from the individual `bbox_project_pcloud` instances)
+
+Published topics:
+* `detections/merged`: the merged [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message
+
+Parameters:
+* `enable_front`: whether to subscribe to the detections of the front camera, defaults to True
+* `enable_back_left`: whether to subscribe to the detections of the back left camera, defaults to True
+* `enable_back_right`: whether to subscribe to the detections of the back right camera, defaults to True
+* `individual`: whether to merge all the detections into a single ObstacleMap message by synchronizing the 3 respective topics (False) or publish them individually into a single topic (with much faster rate but with detections from the individual cameras as they come) (True), defaults to False
+* `approximate`: whether to use an [approximate time synchronizer](https://docs.ros.org/en/rolling/p/message_filters/doc/Tutorials/Approximate-Synchronizer-Python.html) that accepts a delay value within which it will still match messages, or a synchronizer that only matches messages with the [same timestamp](https://docs.ros.org/en/rolling/p/message_filters/doc/Tutorials/Writing-A-Time-Synchronizer-Python.html), defaults to False
+* `delay`: the delay that's acceptable when using an approximate time synchronizer
+
 ### object_tracking_map
 Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU (including compass) measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map (or `slam_map`->`odom`, depending on the desired TF tree structure, `slam_map`->`base_link` still ends up being the robot's estimated pose). Can also be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, using individual EKFs for each of them, without subscribing to and publishing the respective odometry messages and TF frames.
 
