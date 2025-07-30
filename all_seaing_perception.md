@@ -4,7 +4,7 @@
 ## Nodes
 
 ### color_segmentation.py
-Works best in simulation for detecting buoys. The node subscribes to camera images and performs color segmentation to detect buoys. The detected buoys are then published as bounding boxes.
+Works best in simulation for detecting buoys. The node subscribes to camera images and performs color segmentation to detect buoys. The detected buoys are then published as bounding boxes. Only used in sim, we are using YOLO for obstacle detection.
 
 Subscribed topics: 
 - `image` (raw image from camera, can/will be remapped): a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image to perform color segmentation on.
@@ -40,22 +40,8 @@ Parameters:
 * `color_buoy_label_mappings`: used by `bbox_project_pcloud` in simulation to be consistent with the color segmentation nodes, same as `color_label_mappings` without orange and white but with a "misc" label
 * `inc_color_buoy_label_mappings`: used by `bbox_project_pcloud` in real life, mapping each possible buoy label to a single color, for color segmentation inside the bounding boxes
 
-### obstacle_bbox_overlay
-Overlays obstacles in the obstacle map and bounding boxes from obstacle detection. The overlay allows labeling of the obstacles, and a new map is published with the labeled obstacles.
-
-Subscribed topics:
-- `camera_info`: a [sensor_msgs/CameraInfo](http://docs.ros.org/en/api/sensor_msgs/html/msg/CameraInfo.html) message containing camera information such as focal length and optical center to calculate the intrinsic matrix.
-- `bounding_boxes`: an [all_seaing_interfaces/LabeledBoundingBox2DArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/LabeledBoundingBox2DArray.msg) message with the bounding boxes to overlay. Typically published by the Yolo detector or the color segmentation node.
-- `obstacle_map/raw`: an [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing obstacles with specific IDs but no labels. The labels are assigned in this node.
-
-Published topics:
-- `obstacle_map/labeled`: the output [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing labeled obstacles.
-
-Parameters:
-* `is_sim`: whether it's being run in simulation, defaults to False
-
 ### obstacle_detector
-Clusters the input point cloud into obstacles using the euclidean clustering algorithm and publishes the computed clusters.
+Clusters the input point cloud into obstacles using the Euclidean clustering algorithm and publishes the computed clusters.
 
 Subscribed topics:
 - `point_cloud` (remapped to the actual point cloud topic): an input [sensor_msgs/PointCloud2](https://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/PointCloud2.html) message to cluster. Typically published by the pointcloud_filter node, but can be directly used from the LiDAR.
@@ -87,20 +73,6 @@ Parameters:
 - `range_z`: the acceptable z range of points (filter outside that range)
 - `leaf_size`: a double parameter, defaults to 0.0. The size (in meters) of the 3D voxel grids when downsampling. If set to 0 (default), this node doesn't downsample.
 
-### pointcloud_image_overlay
-Projects a point cloud onto a camera image. Transforms point cloud data from the LiDAR frame to the camera frame with the extrinsic matrix and projects the transformed point cloud onto the camera image with the intrinsic matrix calculated from the given camera information.
-
-Subscribed topics:
-- `image`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the camera image to fuse.
-- `point_cloud`: a [sensor_msgs/PointCloud2](http://docs.ros.org/en/api/sensor_msgs/html/msg/PointCloud2.html) message containing the LiDAR pointcloud to fuse.
-- `image`: a [sensor_msgs/CameraInfo](http://docs.ros.org/en/api/sensor_msgs/html/msg/CameraInfo.html) message containing camera information such as focal length and optical center to calculate the intrinsic matrix.
-
-Published topics:
-- `image/overlaid`: a [sensor_msgs/Image](http://docs.ros.org/en/api/sensor_msgs/html/msg/Image.html) message containing the given camera image with the projected LiDAR points.
-
-Parameters:
-* `is_sim`: whether it's being run in simulation, defaults to False
-
 ### bbox_project_pcloud
 Projects the bounding boxes onto the point cloud (actually does the opposite, projects the point cloud points onto the image and checking if they are within a bounding box) and selecting the points that are in the bounding box of each object, creating a set of point clouds matched to detected objects from the camera. Then, it clusters (based on color difference and euclidean distance) the points that are in each object's point cloud, and performs color segmentation on the image depending on the color that YOLOv8/color segmentation algorithm detected, creating multiple clusters and contours, between which it then takes the optimal pair based on an optimality metric that takes into account the similarity to the color detected by YOLOv8, the distance between the cluster points when projected onto the image and the color segment points, and the size of the cluster and the color segments, thus selecting the cluster and color segment that best correspond to the object detected.
 
@@ -111,13 +83,13 @@ Subscribed topics:
 * `bounding_boxes`: a [all_seaing_interfaces/msg/LabeledBoundingBox2DArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledBoundingBox2DArray.msg) message containing the bounding boxes detected by the YOLOv8 or the color segmentation node
 
 Published topics:
-* `labeled_object_point_clouds`: a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message, which is an array of [all_seaing_interfaces/msg/LabeledObjectPointCloud](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloud.msg) objects, containing the label of the detected object and the 3D points that are inside its bounding box when projected onto the image
-* `object_point_clouds_viz`: a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the 3D points in the (projected) bounding box of each object, split in one channel for each object, for visualization in RViZ
-* `refined_object_point_clouds_segments`: a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the labels of the detected objects and the matched cluster and image segment that best represents each object
-* `refined_object_point_clouds_viz`: a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the selected clusters that represent the detected objects, for visualization in RViZ
-* `refined_object_segments_viz`: a [sensor_msgs/msg/Image](https://docs.ros2.org/foxy/api/sensor_msgs/msg/Image.html) message showing the selected image segments representing the detected objects, for visualization in RViZ
+* `labeled_object_point_clouds`(/`front`, `back_left`, `back_right`): a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message, which is an array of [all_seaing_interfaces/msg/LabeledObjectPointCloud](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloud.msg) objects, containing the label of the detected object and the 3D points that are inside its bounding box when projected onto the image
+* `object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the 3D points in the (projected) bounding box of each object, split in one channel for each object, for visualization in RViZ
+* `detections`(/`front`, `back_left`, `back_right`): a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing the detected obstacles (using the refined clusters), in the `base_link` frame
+* `refined_object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the selected clusters that represent the detected objects, for visualization in RViZ
 
 Parameters:
+* `camera_name`: "front", "back_left", or "back_right", depending on the camera (image, bounding box, and camera info topics) the node subscribes to
 * `bbox_object_margin`: the margin to add to the detected object's bounding box when checking if a projected 3D point is in it, defaults to 0.0
 * `color_label_mappings_file`: the path to the YAML file containing the mappings from colors to labels, defaults to `all_seaing_bringup/config/perception/color_label_mappings.yaml`
 * `matching_weights_file`: the path to the YAML file containing the weights of aspects of the optimality metric used to select the best cluster-image segment pair, defaults to `all_seaing_bringup/config/perception/matching_weights.yaml`
@@ -130,7 +102,7 @@ Parameters:
 * `only_project`: whether to skip the color segmentation & contour matching part and just publish the points in the point cloud that are inside the respective detection bounding boxes, suitable for detecting the points in dock banners or other shapes without a set color & shape, defaults to False
 
 ### object_tracking_map
-Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU (including compass) measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map (or `slam_map`->`odom`, depending on the desired TF tree structure, `slam_map`->`base_link` still ends up being the robot's estimated pose). Can be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, and not create a new global map frame and the respective odometry messages.
+Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU (including compass) measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map (or `slam_map`->`odom`, depending on the desired TF tree structure, `slam_map`->`base_link` still ends up being the robot's estimated pose). Can also be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, using individual EKFs for each of them, without subscribing to and publishing the respective odometry messages and TF frames.
 
 Subscribed topics:
 * `detections` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the obstacle detections (published by `bbox_project_pcloud`, see above)
