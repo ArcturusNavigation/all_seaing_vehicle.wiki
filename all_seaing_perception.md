@@ -51,9 +51,14 @@ Published topics:
 
 Parameters:
 - `global_frame_id`: the id of the global frame used, defaults to `map`
+- `base_link_frame`: the id of the robot frame used, defaults to `base_link`
 - `obstacle_size_min`: an integer parameter, defaults to 20. The minimum number of points required for a cluster.
 - `obstacle_size_max`: an integer parameter, defaults to 100000. The maximum number of points in a cluster.
 - `clustering_distance`: a double parameter, defaults to 0.75. Points closer to each other than this value (in meters) are considered as one obstacle.
+- `obstacle_filter_pts_max`: similar to `obstacle_size_max`, but instead of being applied during clustering, the resulting clusters with more points than this threshold are ignored.
+- `obstacle_filter_area_max`: clusters with a larger area than that will be ignored.
+- `obstacle_filter_length_max`: clusters with a minimum oriented bounding box (computed using PCA & computing min/max projected points to the resulting axes) with a side larger than this will be ignored.
+- `range_max`: obstacles whose centroid is further than this distance from the robot are ignored.
 
 ### pointcloud_filter
 Filters and downsamples a point cloud based on range and intensity. Filtered and/or downsampled point cloud may be preferred when clustering.
@@ -84,12 +89,12 @@ Subscribed topics:
 
 Published topics:
 * `labeled_object_point_clouds`(/`front`, `back_left`, `back_right`): a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message, which is an array of [all_seaing_interfaces/msg/LabeledObjectPointCloud](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloud.msg) objects, containing the label of the detected object and the 3D points that are inside its bounding box when projected onto the image
-* `object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the 3D points in the (projected) bounding box of each object, split in one channel for each object, for visualization in RViZ
+* `object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the 3D points in the (projected) bounding box of each object, split in one channel for each object, for visualization in RViz
 * `detections`(/`front`, `back_left`, `back_right`): a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message containing the detected obstacles (using the refined clusters), in the `base_link` frame
-* `refined_object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the selected clusters that represent the detected objects, for visualization in RViZ
+* `refined_object_point_clouds_viz`(/`front`, `back_left`, `back_right`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the selected clusters that represent the detected objects, for visualization in RViz
 
 Parameters:
-* `camera_name`: "front", "back_left", or "back_right", depending on the camera (image, bounding box, and camera info topics) the node subscribes to
+* `camera_name`: "front", "back_left", or "back_right" (or left empty), depending on the camera (image, bounding box, and camera info topics) the node subscribes to, defaults to ""
 * `bbox_object_margin`: the margin to add to the detected object's bounding box when checking if a projected 3D point is in it, defaults to 0.0
 * `color_label_mappings_file`: the path to the YAML file containing the mappings from colors to labels, defaults to `all_seaing_bringup/config/perception/color_label_mappings.yaml`
 * `matching_weights_file`: the path to the YAML file containing the weights of aspects of the optimality metric used to select the best cluster-image segment pair, defaults to `all_seaing_bringup/config/perception/matching_weights.yaml`
