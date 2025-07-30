@@ -143,14 +143,6 @@ Published topics:
 * `obstacle_map/map_cov_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message containing the visualization of the object & robot pose means and covariances as computed by SLAM, as well as the predicted trajectory of the robot.
 * `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
 
-### object_tracking_map_pf
-Implements Particle Filter-based Simultaneous Localization And Mapping (FastSLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU measurements. Also publishes the `slam_map`->`base_link` transformation to have a more accurate global map.
-
-Subscribed topics:
-* `refined_object_point_clouds_segments` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the refined obstacle detections (published by `bbox_project_pcloud`, see above)
-* `/odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's position.
-* `camera_info_topic`: a [sensor_msgs/msg/CameraInfo](https://docs.ros2.org/foxy/api/sensor_msgs/msg/CameraInfo.html) message providing camera information necessary to convert the centroid of the tracked, but not detected in some instances, obstacles and check if they are missing while they should be there
-
 Published topics:
 * `obstacle_map/refined_untracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the refined and labeled but untracked obstacles, converted from the [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) format in which they are published from the `bbox_project_pcloud` node, integrating it with the format used by the other nodes
 * `obstacle_map/refined_tracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
@@ -158,6 +150,14 @@ Published topics:
 * `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
 
 ### SLAM Parameters
+
+The ones that are most likely to be changed are:
+
+* `track_robot`: whether we want to do SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to True, setting it to False will use an individual EKF for each obstacle and just compute a map, but not estimate the robot's pose and publish a TF
+* `global_frame_id`: the id of the global frame being used when SLAM is not running (providing the GPS/fused position measurement and used as the child of the SLAM global frame)
+* `slam_frame_id`: the id of the global frame published by the nodes based on the SLAM predictions of the robot pose
+* `obstacle_drop_thresh`: the time threshold (in seconds) to remove a tracked obstacle if it has not been detected, while in the FoV of the robot camera, for a time greater than that
+* `odom_refresh_rate`: the rate (Hz) at which we want to lookup the `map`->`base_link` transformation, giving the GPS (& fused IMU possibly) predicted robot location, optimally it should be set to be the GPS speed
 
 Common:
 * `global_frame_id`: the id of the global frame (used to compute the global positions of the obstacles)
