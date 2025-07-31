@@ -1,7 +1,7 @@
 | Back: [[Documentation]] |
 | ----------------------- |
 
-# Overview
+## Overview
 
 While the foundation of our localization system is the GPS and the Pixhawk, there are various cases where that's not enough to achieve robustness and consistent performance. That might be due to environmental factors causing GPS drift, or inherent limitations of the sensors themselves (the GPS speed is at most 5Hz, and the velocities computed from the fused GPS and Pixhawk data are not that accurate due to IMU drift, amplified even by small vibrations of the boat or abrupt acceleration/deceleration).
 
@@ -11,7 +11,7 @@ These factors make creating a consistent and clean map of the course and accurat
 
 The core probabilistic tool behind SLAM is the Extended Kalman Filter, which can be used to fuse measurements of different types into estimating a dynamic state, if it's provided with the correct probabilistic models for the sensor measurements given the state (e.g. object range and bearing given a map and the robot's location) and the transition between states given a control input (in our case, the odometry, which helps estimate the robot's new pose given the previous one). You can read more about SLAM in the book "Probabilistic Robotics", by Sebastian Thrun.
 
-# State
+## State
 
 We are estimating a multivariate probability distribution that consists of the robot's pose in the 2D plane (x, y position, and orientation, the angle theta clockwise from the x axis), as well as the x, y coordinates of each observed landmark. The set of landmarks represents the computed map of the environment, which also helps the robot localize itself.
 
@@ -23,7 +23,7 @@ We assume that the computed distribution is Gaussian, and will preserve this ass
 
 The above distribution will be updated each time new data arrives, as we are computing a dynamic state.
 
-# Sensor Measurements
+## Sensor Measurements
 
 In our case, the sensor measurements being fed to the Kalman Filter are the object detections in terms of range (distance from the robot) and bearing (angle wrt the front of the robot). Those are provided by merging the detections of each `bbox_project_pcloud` node instance (one for each camera), which combine the YOLOv8 bounding boxes and respective camera images with the LiDAR point cloud to estimate the detected obstacles' positions in the `base_link` frame (the robot's local reference frame). The xy coordinates in the local frame can easily be converted to range and bearing ([cartesian -> polar coordinate transformation](https://www.mathsisfun.com/polar-cartesian-coordinates.html)).
 
@@ -39,7 +39,7 @@ We assume that the robot moves in a trajectory with constant linear and angular 
 
 <p align="center"><img style="margin:auto" width="40%" src="https://github.com/user-attachments/assets/90b579e0-d9e9-4b17-930c-f15e17de0434" /></p>
 
-# Node, topics, and parameters
+## Node, topics, and parameters
 
 The node that subscribes to the required sensor data & odometry and performs the SLAM computations is `object_tracking_map`. The subscribed and published topics are detailed in [all_seaing_perception](https://github.com/ArcturusNavigation/all_seaing_vehicle/wiki/all_seaing_perception#object_tracking_map) wiki page.
 
