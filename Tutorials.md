@@ -9,6 +9,8 @@
 
 ## [Stereo Camera Setup](Stereo-Camera-Setup)
 
+## [[Oak Camera Setup]]
+
 ## [LiDAR Setup](LiDAR-Setup)
 
 ## [Localization for Indoor Testing](Localization-for-Indoor-Testing)
