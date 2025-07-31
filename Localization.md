@@ -4,7 +4,7 @@
 
 The core part of our localization system consists of two sensors, the GPS and the IMU(+Compass).
 
-# RTK GPS Setup
+## RTK GPS Setup
 
 The GPS includes a rover (the GPS on the boat), which computes the boat's global position, and a base station (a GPS that's stationary on the shore), that's providing corrections to the rover using a technology called RTK (Real-Time Kinematic positioning). They are both [simpleRTK2B](https://www.ardusimple.com/product/simplertk2b-basic-starter-kit-ip65/) models, with the appropriate [antenna](ANN-MB) (using other antennas is possible), equipped with [XBee radio modules](https://www.ardusimple.com/product/radio-module-medium-range/) that enable the communication of corrections between them.
 
@@ -14,14 +14,14 @@ The rover GPS is connected to the [Pixhawk](https://docs.px4.io/main/en/flight_c
 
 Configuring the GPS is done using the [UBlox Center](https://www.u-blox.com/en/product/u-center), and configuration on the Pixhawk side is done using the [Ardupilot Mission Planner](https://ardupilot.org/planner/).
 
-## Rover Setup
+### Rover Setup
 
 There are two aspects to setting up the whole system to work correctly. We first need to set up the rover GPS to get satellite signals and send the computed global position solution to the Pixhawk. The configuration for that is described here: [simpleRTK2B Rover Setup](https://www.ardusimple.com/how-to-configure-simplertk2b-basic-starter-kit-zed-f9p-module-and-connect-it-to-ardupilot-to-get-centimeter-accurate-gps-location/). This should be enough for GPS positioning without RTK (achieving ~50cm global accuracy when it doesn't drift, which may happen for various reasons, so its local precision is not that great).
 
 *Note: depending on the firmware version on the ZED F9P, the maximum frequency that it can run in might be 7GHz, and the Pixhawk requires a minimum of 5GHz to reliably use the GPS data (its internal EKF doesn't work when the GPS is set to 1Hz, and sends a message saying "EKF3 waiting for GPS config data").*
 *Note 2: in the link above, in the Pixhawk configuration section, it sets the parameters COMPASS_ENABLE, COMPASS_USE, COMPASS_USE2, COMPASS_USE3 to 0 and EK3_SRC1_YAW to 2, disabling the compass and instead making the Pixhawk's internal EKF (more details in the IMU+Compass section) use a GPS moving baseline for yaw measurement (using two GPSs some distance apart, on the boat, can provide heading measurements), which we are not doing, since we are using the Pixhawk's compass, so don't change those parameters. Also the GPS_RATE_MS and GPS_RATE_MS2 should be 200 to use 5Hz GPS measurements.*
 
-## Base Station Setup
+### Base Station Setup
 
 The second part is configuring the shoreside GPS as a base station, and making it send connections to the rover over radio link, which is a bit trickier. Some tutorials that describe that process are: [Configuring simpleRTK2B Base Station Setup](https://www.ardusimple.com/how-to-configure-simplertk2b-as-static-base-station/), [Radio Link Setup](https://www.ardusimple.com/mr-lr-kit-hookup-guide/). It is possible to use the survey-in method with a reasonable accuracy threshold to switch to TIME mode, which, combined with the GPS->XBee and XBee->GPS LEDs flashing in the base station and the rover respectively, means it's sending corrections (1.5m should be enough, and it takes 2-5min, set it to be smaller for greater global accuracy and maybe local precision, but takes a ton of time to survey). However, using the fixed position mode with some coordinates (provided by Google Maps :)) that are close enough to the actual base station position (because otherwise it doesn't switch to TIME) should be enough for achieving some local precision, since we don't care that much about global accuracy.
 
@@ -31,11 +31,11 @@ It is possible to use Mission Planner to configure the base station to use eithe
 
 We can also see the rover's position if we connect to the XBee+Power microUSB port of the base station: [Rover position from Base Station](https://www.ardusimple.com/did-you-know-with-the-lr-kit-you-can-connect-to-the-base-station-and-see-real-time-the-rovers-position/).
 
-## GPS Resources
+### GPS Resources
 
 A guide on how to configure the UBlox ZED F9P (the chip that the Ardusimple RTK2B GPS has) for various use cases (including the respective configuration files) is this: [UBlox ZED F9P Configuration](https://www.ardusimple.com/how-to-configure-ublox-zed-f9p/), while a simpleRTK2B user guide is provided here: [simpleRTK2B User Guide](https://www.ardusimple.com/user-guide-simplertk2b-budget/). The ZED F9P datasheet is this: [ZED F9P Datasheet](https://content.u-blox.com/sites/default/files/ZED-F9P-04B_DataSheet_UBX-21044850.pdf). Some more interesting resources are these ones: [RTK Base & Rover](https://skyhorsetech.com/recent-projects/how-to-build-an-rtk-base-and-rover/), [Sparkfun Rover Base RTK](https://learn.sparkfun.com/tutorials/setting-up-a-rover-base-rtk-system).
 
-# Pixhawk Setup
+## Pixhawk Setup
 
 We are using the [Pixhawk 6X](https://docs.px4.io/main/en/flight_controller/pixhawk6x.html) for odometry and for controlling the thrusters. The Pixhawk has an INS (Inertial Navigation System), which includes an accelerometer, a gyroscope, and a magnetometer (compass), which are part of an Inertial Measurement Unit (IMU), as well as some interfaces for computing velocities, as well as position and altitude estimates, using those.
 
@@ -45,7 +45,7 @@ Since the linear accelerations from the raw IMU data need to be double-integrate
 
 This can either be done on the ROS side using the [robot_localization](https://docs.ros.org/en/melodic/api/robot_localization/html/index.html) package (using the [ekf_robot_localization](https://docs.ros.org/en/melodic/api/robot_localization/html/state_estimation_nodes.html) and [navsat_transform](https://docs.ros.org/en/melodic/api/robot_localization/html/navsat_transform_node.html) nodes, integrated as described here: [GPS EKF setup](https://docs.ros.org/en/melodic/api/robot_localization/html/integrating_gps.html)), or using the Pixhawk's internal EKF fuser, [EKF3](https://ardupilot.org/copter/docs/common-apm-navigation-extended-kalman-filter-overview.html). The latter option seems to be more stable, since it also deals better with the reference frames related to the IMU (and compass) measurements, and is easier to setup, changing the following parameters: [EKF3 Sources](https://ardupilot.org/copter/docs/common-ekf-sources.html). It is highly recommended to (and no obvious reason not to, except from potential EM interference from the thruster ESCs) use the compass as a yaw source instead of the gyroscope (or a moving baseline, which relies on GPS signals which might be unreliable), since it doesn't drift at all and is really accurate and reliable.
 
-# ROS Interface & TF frames
+## ROS Interface & TF frames
 
 To interface the Pixhawk's IMU (and fused EKF3) data, as well as the GPS positions received from the ArduSimple GPS, with ROS, we are using the [mavros](http://wiki.ros.org/mavros) node from the respective package, which can provide us with various types of data using multiple plugins, which we can enable and disable, and configure, as needed, using the [mavros.yaml](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_driver/config/mavros.yaml) config file. The `global_position` plugin provides the GPS positions (raw in the `mavros/global_position/raw/fix` topic, and possibly fused in `mavros/global_position/global`), while the `local_position` plugin gives us the EKF3 outputs in a local coordinate frame, with the `mavros/local_position/odom` and `mavros/local_position/pose` topics. We can get the raw IMU data from the `mavros/imu/data` topic, but those are not really usable (except perhaps from the compass orientation, if it's included in those, which I'm not sure about).
 
@@ -53,5 +53,5 @@ While the `mavros/local_position/odom` and the `mavros/global_position/raw/fix` 
 
 <p align="center"><img style="margin:auto" width="40%" src="https://github.com/user-attachments/assets/7e8532c8-5e23-47cd-af4b-92f7ffd95dfc" /></p>
 
-# LiDAR-Inertial Odometry
+## LiDAR-Inertial Odometry
 `raise NotImplementedError`
