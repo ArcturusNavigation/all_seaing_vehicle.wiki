@@ -44,7 +44,7 @@ Now run `htop` and navigate to the unfinished processes (look for anything with 
 
 ## Modifying the simulation script
 
-The simulation script is located in `all_seaing_vehicle/all_seaing_bringup/launch/vehicle.launch.py`.  The script is in the form of a [ROS launch file](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html), which is essentially how to run multiple nodes with specified parameters all at once. Moving all the way to the bottom of the script, you should see something like
+The simulation script is located in `all_seaing_vehicle/all_seaing_bringup/launch/sim.launch.py`.  The script is in the form of a [ROS launch file](https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html), which is essentially how to run multiple nodes with specified parameters all at once. Moving all the way to the bottom of the script, you should see something like
 
 ```
 return [
