@@ -16,3 +16,5 @@
 ## [Localization for Indoor Testing](Localization-for-Indoor-Testing)
 
 ## [Real-world Testing](Real%E2%80%90world-Testing)
+
+## [Enabling VRX Gazebo Sim in Docker (WIP)](Enabling-VRX-Gazebo-Sim-in-Docker-(Work-in-Progress))
