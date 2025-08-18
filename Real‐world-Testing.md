@@ -15,7 +15,7 @@ The main communication between the onboard and shoreside computers happen via Wi
 You can take note of your IP address using the `ip addr` command. You should now be able to SSH into the onboard computer using
 
 ```
-ssh arcturus@<IP_ADDRESS>
+ssh arcturus@jetson
 ```
 
 >Make sure the Jetson doesn't automatically connect to any WiFi endpoints other than `arcturus`. This way, the Jetson only connects to the correct WiFi endpoint during tests. If you notice that you cannot `ssh` into the machine, connect a portable display, keyboard, and mouse and make sure that the Jetson is connected to the correct network.
