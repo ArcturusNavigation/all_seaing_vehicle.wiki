@@ -11,6 +11,8 @@ When using the Velodyne LiDAR, power the interface box using 12V (make sure it's
 
 By default, Velodyne LiDARs have IP address `192.168.1.201` and broadcast data to `255.255.255.255` (local network). If you type the LiDAR's IP address in the address bar, you can enter the configuration settings page.
 
+If that doesn't work, you can forward the traffic from the Velodyne's IP in a specific port (80 for the web interface) to a port in `localhost`, over ssh: `ssh -L 8080:192.168.1.201:80 -N arcturus@jetson`, and then you can type `localhost:8080` in your browser to access the web interface.
+
 After connecting the LiDAR to the Jetson, try pinging or ssh-ing to the Jetson from your computer. From my experience, when you connect the LiDAR to the Jetson, `eth0` automatically takes priority over `wlan0`, preventing other computers to `ssh` into the Jetson via WiFi. To allow the Jetson to find your computer via WiFi, first, find your computer's IP address using `ip addr`. Depending on your WiFi card, the WiFi network interface name will be something like `wlan0` or `wlp0s20f3`, and the corresponding IP address being something similar to `192.168.1.X`.
 
 Check if your computer's IP address is already in the Jetson's routing table by running `route -n`. If your IP address is one of the destination addresses, then you should be all set. Otherwise, continue this tutorial.
