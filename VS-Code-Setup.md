@@ -49,5 +49,16 @@ Here is an example `c_cpp_properties.json`:
 }
 ```
 
+## Docker Installation: Python Missing Imports
+By default, when you open VSCode outside the docker container in your host machine, the Pylance VSCode extension will be unable to find the ROS packages since ROS is not installed in your host machine. To fix this, install the Dev Containers VSCode extension from Microsoft. To edit files using VSCode in a Docker container, click the right arrow next to `arcturus_docker` under Remote Explorer->Dev Containers. 
+
+
+<img width="493" height="491" alt="Screenshot 2025-10-12 at 5 06 38 PM" src="https://github.com/user-attachments/assets/4e3150da-f4c0-47b7-926f-37ebe04e8533" />
+
+
+After attaching to the Docker container, install the Python VSCode extension. You should now be able to fully use Python code completion features.
+
+
+
 | Back: [Native Installation](Native-Installation) or [Docker Installation](Docker-Installation) | Top: [[Installation]] |
 | :--------------------------------------------------------------------------------------------- | --------------------: |
