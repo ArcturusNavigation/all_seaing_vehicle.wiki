@@ -48,6 +48,8 @@ The node that subscribes to the required sensor data & odometry and performs the
 The full list of parameters for SLAM is given below:
 
 * `track_robot`: whether we want to use SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to True, setting it to False will use an individual EKF for each obstacle and just compute a map, but not estimate the robot's pose and publish a TF
+* `track_banners`: whether to track the detected banner planes in the global frame
+* `banners_slam`: whether to use SLAM for the tracking of the banners (if set to False, it will use individual EKFs instead)
 * `global_frame_id`: the id of the global frame when not running SLAM (providing the GPS/fused position measurement and used as the child of the SLAM global frame)
 * `slam_frame_id`: the id of the global frame published by the node based on the SLAM predictions of the robot pose
 * `duplicate_thresh`: the distance of two tracked obstacles to be considered duplicates (if so, then the one that was last seen the earliest will be deleted, for more robust data association)
