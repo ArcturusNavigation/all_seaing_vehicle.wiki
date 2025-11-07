@@ -29,6 +29,8 @@ In our case, the sensor measurements being fed to the Kalman Filter are the obje
 
 For applying those, we assume uncorrelated Gaussian noise in both the range and the bearing components, with the mean of the measurement being the respective range and bearing computed from the map and the robot's position.
 
+Since we can also incorporate banner plane detections using SLAM, for those we use a similar measurement model, but we also add uncorrelated Gaussian noise in the detected direction of the banner plane's normal.
+
 <p align="center"><img style="margin:auto" width="40%" src="https://github.com/user-attachments/assets/a9c3c1e7-9c93-4269-91fc-06ad95b7597d" /></p>
 
 We also use another type of sensor measurement, which is the GPS position combined with the compass orientation. We assume Gaussian uncorrelated noise for those, with the mean being the mean predicted robot pose and orientation (from the computed state). 
@@ -55,7 +57,10 @@ The full list of parameters for SLAM is given below:
 * `normalize_drop_dist`: (if normalizing) the distance in which the obstacle drop time threshold will be the one set, defaults to 1.0
 * `odom_refresh_rate`: the rate (Hz) at which we want to lookup the `map`->`base_link` transformation giving the GPS (& fused IMU possibly) predicted robot location, used for the SLAM prediction if accurate & non-laggy enough
 * `range_uncertainty`: the uncertainty in the detected distances to the buoys
-* `bearing_uncertainty`: the uncertainty of the detected angles of the buoys relative to the camera
+* `bearing_uncertainty`: the uncertainty of the detected angles from which we see the buoys relative to the robot's front
+* `banner_range_uncertainty`: the uncertainty in the detected distances to the banner planes
+* `banner_bearing_uncertainty`: the uncertainty of the detected angles from which we see the banner planes relative to the robot's front
+* `banner_orientation_uncertainty`: the uncertainty of the detected orientation of the banner planes relative to the robot's front
 * `new_object_slam_threshold`: the maximum value of a detection's squared Mahalanobis distance to a tracked obstacle (approximately the square of the distance to its predicted pose divided by the uncertainty of that prediction) to assign it to an obstacle
 * `init_new_cov`: the uncertainty that a new obstacle prediction should have when initialized, before updating it with the measurement itself (usually quite big, will get overwritten by the measurement uncertainties)
 * `include_odom_theta`: whether to include the odometry message orientation in the prediction, because it is computed using the Pixhawk compass and is generally accurate, defaults to True
