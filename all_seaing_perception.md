@@ -106,14 +106,30 @@ Parameters:
 * `label_list`: whether the yaml file contains a list or labels for each color name or if it's a one-to-one mapping, defaults to True
 * `only_project`: whether to skip the color segmentation & contour matching part and just publish the points in the point cloud that are inside the respective detection bounding boxes, suitable for detecting the points in dock banners or other shapes without a set color & shape, defaults to False
 
+### ransac_detector
+Uses RANSAC to find the planes (center, normal vector to the robot's direction, and size) that are supposed to be banners based on their labels. Also allows for grouping specific sets of labels to try to detect coplanar banners (e.g. in the case of the dock, where we have two sets of coplanar banners), for more accurate computation of the plane (especially the normal vector).
+
+Subscribed topics:
+* `labeled_object_point_clouds/merged`(`/merged`): a [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message containing the point clouds within the detected bounding boxes (unfiltered)
+
+Published topics:
+* `object_planes`: a [all_seaing_interfaces/LabeledObjectPlaneArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/LabeledObjectPlaneArray.msg) message with the detected planes
+* `object_planes_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message for visualizing the detected planes in RViz
+
+Parameters:
+* `ransac_params_file`: the file containing the RANSAC params
+* `label_mappings_file`: the file containing the label<->id mappings for the detected bounding boxes
+
 ### multicam_detection_merge.py
 Merges the detections from the three cameras (already transformed to the `base_link` frame) into a single local map.
 
 Subscribed topics:
 * `detections/front`, `detections/back_left`, `detections/back_right`: [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) messages with the detections of the three cameras (from the individual `bbox_project_pcloud` instances)
+* `labeled_object_point_clouds/front`, `labeled_object_point_clouds/back_left`, `labeled_object_point_clouds/back_right`: [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) messages with the unfiltered projected (within the bounding boxes) point clouds from the three cameras (from the individual `bbox_project_pcloud` instances)
 
 Published topics:
 * `detections/merged`: the merged [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message
+* `labeled_object_point_clouds/merged`: the merged [sensor_msgs/msg/PointCloud2](https://docs.ros2.org/foxy/api/sensor_msgs/msg/PointCloud2.html) message
 
 Parameters:
 * `enable_front`: whether to subscribe to the detections of the front camera, defaults to True
@@ -124,10 +140,11 @@ Parameters:
 * `delay`: the delay that's acceptable when using an approximate time synchronizer
 
 ### object_tracking_map
-Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU (including compass) measurements. Also publishes the `map`->`base_link` transformation to have a more accurate global map (or `map`->`odom`, depending on the desired TF tree structure, `map`->`base_link` still ends up being the robot's estimated pose). Can also be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, using individual EKFs for each of them, without subscribing to and publishing the respective odometry messages and TF frames.
+Implements Extended Kalman Filter-based Simultaneous Localization And Mapping (EKF SLAM), updating a global map of the buoys and the robot's predicted position based on the detections from `bbox_project_pcloud` and GPS and IMU (including compass) measurements. Also publishes the `map`->`base_link` transformation to have a more accurate global map (or `map`->`odom`, depending on the desired TF tree structure, `map`->`base_link` still ends up being the robot's estimated pose). Can also be used (toggled) to just predict the buoys' locations in a global map given the robot's location, if we assume that is accurate enough, using individual EKFs for each of them, without subscribing to and publishing the respective odometry messages and TF frames. It can also track (either using SLAM, or individual EKFs) the detected banner planes's position & orientation in the global frame.
 
 Subscribed topics:
 * `detections` a [all_seaing_interfaces/msg/LabeledObjectPointCloudArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/tree/main/all_seaing_interfaces/msg/LabeledObjectPointCloudArray.msg) message containing the obstacle detections (published by `bbox_project_pcloud`, see above)
+* `object_planes`: a [all_seaing_interfaces/LabeledObjectPlaneArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/LabeledObjectPlaneArray.msg) message with the banner plane detections
 * `odometry/filtered`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's position.
 
 Required transformations:
@@ -135,11 +152,7 @@ Required transformations:
 
 Published topics:
 * `obstacle_map/global`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
-* `obstacle_map/map_cov_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message containing the visualization of the object & robot pose means and covariances as computed by SLAM, as well as the predicted trajectory of the robot.
-* `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
-
-Published topics:
-* `obstacle_map/refined_tracked`: a [all_seaing_interfaces/ObstacleMap](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/ObstacleMap.msg) message with the tracked (as described above) and labeled obstacles, derived from the detections of the `bbox_project_pcloud` node
+* `object_planes/global`: a [all_seaing_interfaces/LabeledObjectPlaneArray](https://github.com/ArcturusNavigation/all_seaing_vehicle/blob/main/all_seaing_interfaces/msg/LabeledObjectPlaneArray.msg) message with the tracked banner plane detections, in the global frame
 * `obstacle_map/map_cov_viz`: a [visualization_msgs/MarkerArray](https://docs.ros.org/en/noetic/api/visualization_msgs/html/msg/MarkerArray.html) message containing the visualization of the object & robot pose means and covariances as computed by SLAM, as well as the predicted trajectory of the robot.
 * `odometry/tracked`: a [nav_msgs/Odometry](https://docs.ros2.org/foxy/api/nav_msgs/msg/Odometry.html) message containing the robot's predicted position with respect to the `slam_map` frame
 
@@ -148,6 +161,8 @@ Published topics:
 The ones that are most likely to be changed are:
 
 * `track_robot`: whether we want to use SLAM to keep track of the robot's position as well as the covariances between the buoy pose predictions, defaults to True, setting it to False will use an individual EKF for each obstacle and just compute a map, but not estimate the robot's pose and publish a TF
+* `track_banners`: whether to track the detected banner planes in the global frame
+* `banners_slam`: whether to use SLAM for the tracking of the banners (if set to False, it will use individual EKFs instead)
 * `global_frame_id`: the id of the global frame being used when SLAM is not running (providing the GPS/fused position measurement and used as the child of the SLAM global frame)
 * `slam_frame_id`: the id of the global frame published by the nodes based on the SLAM predictions of the robot pose (the one referred to here as `slam_map`)
 * `gps_update`: whether to use pose and orientation given from the TF (usually GPS pose + compass orientation) to update those predictions, along with the sensor data, defaults to True
