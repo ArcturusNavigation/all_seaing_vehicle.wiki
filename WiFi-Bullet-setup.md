@@ -9,4 +9,4 @@ The Bullets run airOS v5.6 ([airOS user guide](https://github.com/user-attachmen
 Here are the main things that need to get configured:
 
 * Wireless tab:
- * test
+  * test
