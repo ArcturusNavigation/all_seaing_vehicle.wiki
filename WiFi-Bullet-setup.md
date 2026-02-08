@@ -1,4 +1,4 @@
-Last updated Jan. 11, 2026
+Last updated Feb. 08, 2026
 
 # Hardware Overview
 To establish long-range WiFI connectivity, we are using Ubiquiti Bullet M2s, which act as as the radios, and a 17 dBi directional Yagi antenna. The Bullets and antenna have N-type connectors. To power the Bullets, you must use a power over ethernet (PoE) adapter.
@@ -8,5 +8,32 @@ The Bullets run airOS v5.6 ([airOS user guide](https://github.com/user-attachmen
 
 Here are the main things that need to get configured:
 
+## Shore Side configuration:
+* Ubiquiti logo tab:
+  * Disable airMax (otherwise only other airMax devices will be able to access it)
 * Wireless tab:
-  * test
+  * ssid: arcturus (so that it will appear as a unified network with the router)
+  * Channel Width: 20 MHz (maybe doesn't matter, though lower channel width may lead to better noise resiliency)
+  * Antenna Gain: whatever the gain of the shore side antenna
+  * Output Power: max of what it gives you will give best range
+  * Security: WPA2-AES, PSK, then typical password
+* Network:
+  * Network Mode: Bridge (this is essentially acting as an extension to the network)
+  * Static IP (it doesn't always appear on the devices connected to the router)
+  * Gateway IP: set it to whatever the router
+
+
+
+## Boat Side Configuration:
+* Ubiquiti logo tab:
+  * airMAX Priority: Base
+* Wireless tab:
+  * ssid: arcturus (so that it will appear as a unified network with the router)
+  * Channel Width: 20 MHz (maybe doesn't matter, though lower channel width may lead to better noise resiliency)
+  * Antenna Gain: whatever the gain of the boat side antenna
+  * Output Power: max of what it gives you will give best range
+  * Security: WPA2-AES, PSK, then typical password
+* Network:
+  * Network Mode: Bridge (this is essentially acting as an extension to the network)
+  * Static IP (it doesn't always appear on the devices connected to the router)
+  * Gateway IP: set it to whatever the router
