@@ -13,6 +13,8 @@
 
 ## [LiDAR Setup](LiDAR-Setup)
 
+## [WiFi Bullet Setup](WiFi-Bullet-setup)
+
 ## [Localization for Indoor Testing](Localization-for-Indoor-Testing)
 
 ## [Real-world Testing](Real%E2%80%90world-Testing)
