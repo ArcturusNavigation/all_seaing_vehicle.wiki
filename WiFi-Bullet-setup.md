@@ -1,4 +1,4 @@
-Last updated Feb. 09, 2026
+Last updated Feb. 11, 2026
 
 # Hardware Overview
 To establish long-range WiFI connectivity, we are using Ubiquiti Bullet M2s, which act as as the radios, and a 17 dBi directional Yagi antenna. The Bullets and antenna have N-type connectors. To power the Bullets, you must use a power over ethernet (PoE) adapter.
