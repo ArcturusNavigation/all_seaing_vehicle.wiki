@@ -176,3 +176,11 @@ sudo eject /media/$USER/usb-drive
 ## Modifying the launch file
 
 The process is the same as modifying the launch file for `sim.launch.py`, except certain additional nodes, such as sensor drivers, are launched, and different remappings/parameters may be used. Refer to [Modifying the simulation script](Simulation-Testing#Modifying-the-simulation-script) for more details.
+
+## Restarting SLAM
+
+To restart the global map and/or the estimated position of the robot computed by SLAM, run the following service call from the command line (changing the values accordingly):
+
+```
+ros2 service call restart_slam all_seaing_interfaces/RestartSLAM "{restart_buoys: True, restart_banners: True, restart_position: True}"
+```
